@@ -20,6 +20,8 @@ Instructions for coding agents working in this repository.
 | `interview/Types/<Topic>/main.md` | Types Q&A: `Fundamentals`, `Collections`, `Pointers`, `Interfaces`, `Memory`, `Advanced`. |
 | `.markdownlint-cli2.jsonc` | markdownlint config. |
 | `.github/workflows/markdown-check.yml` | CI: runs markdownlint on push/PR to `main` (Node 22). |
+| `Makefile` | Local tasks: lint, link/content checks, CI simulation, act wrapper, git hook installer. |
+| `scripts/` | Node scripts used by the Makefile (`check-links.mjs`, `check-content.mjs`). |
 | `.agents/skills/` | Project-local agent skills (see "Skills" below). |
 
 ## Content conventions
@@ -27,7 +29,7 @@ Instructions for coding agents working in this repository.
 ### Interview Q&A (`interview/**/main.md`)
 
 - Raw HTML is used for RTL layout; keep it that way. Do not convert to plain Markdown headings.
-- Question heading: `<h2 dir="rtl"> 🌱 <question></h2>` (some legacy headings add `align="right"` — follow the file you edit).
+- Question heading: `<h2 dir="rtl"> 🌱 <question></h2>`.
 - Answer paragraphs: `<p dir="rtl">...</p>` — one idea per paragraph, short and focused.
 - Inline code: `<code>...</code>`. Lists: `<ul dir="rtl"><li>...</li></ul>`.
 - Code samples: fenced ` ```go ` blocks. Shell commands use `<pre dir="ltr"><code>...</code></pre>`.
@@ -49,16 +51,27 @@ Instructions for coding agents working in this repository.
 
 - Make focused changes. Do not reformat, translate or reorganize unrelated content.
 - Preserve RTL HTML structure and `dir="rtl"` attributes.
-- Validate Markdown before finishing:
+- Validate Markdown before finishing (same checks as CI):
 
   ```sh
-  npx --yes markdownlint-cli2 "**/*.md"
+  make ci
   ```
 
+  This runs markdownlint plus the relative-link and code-fence/content checks. `make lint` runs only markdownlint.
   Fix violations introduced by your change; the repo is lint-clean on `main`, so any reported issue comes from your change.
 - Rules disabled in `.markdownlint-cli2.jsonc` (do not "fix" unless asked): MD009, MD012, MD013, MD022, MD031, MD032, MD033, MD034, MD041; MD024 is `siblings_only: true`; MD026 uses a custom punctuation set. MD034 is off because source lists use bare URLs by convention.
 - Do not commit or create branches unless the user asks.
 - Commit messages: short imperative English (e.g. `Add Goroutine leak question to Channels`); `chore:`/`docs:` prefixes appear in history and are fine.
+
+## Local checks
+
+Run `make help` for the full target list. Common ones:
+
+- `make ci` (alias `make pre-push`) — markdownlint + relative-link check + code-content check; run before pushing.
+- `make lint` / `make lint-fix` — markdownlint only / auto-fix.
+- `make links`, `make content-check` — the custom Node checks in `scripts/`.
+- `make workflows` — run GitHub Actions locally with `act` (requires Docker + `act`).
+- `make hooks` — install a git `pre-push` hook that runs `make pre-push`.
 
 ## Skills
 

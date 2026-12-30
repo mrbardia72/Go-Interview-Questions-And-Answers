@@ -41,3 +41,11 @@ Contributions are welcome! If you'd like to improve the documentation or add new
 3. Commit your changes (`git commit -m 'Add amazing content'`)
 4. Push to the branch (`git push origin feature/amazing-content`)
 5. Open a Pull Request
+
+Before opening a pull request, run the same checks as CI locally:
+
+```sh
+make ci
+```
+
+Run `make help` to list all available targets (`make lint`, `make lint-fix`, `make links`, `make content-check`, `make workflows`, `make hooks`).
