@@ -1,17 +1,4 @@
-# Golang Roadmap – برنامه هفتگی (Week-by-Week)
-بر اساس https://roadmap.sh/golang
-
----
-
-## 🎯 هدف برنامه
-رساندن شما از **سطح مبتدی/متوسط** به **توسعه‌دهنده حرفه‌ای Go** با تمرکز بر:
-- Core Language
-- Concurrency
-- Backend & Production
-- Performance & Tooling
-
-⏱ مدت کل: **18 تا 20 هفته**
-
+# برنامه هفتگی
 ---
 
 ## Week 1 – آشنایی و محیط توسعه
@@ -19,7 +6,7 @@
 ### موضوعات
 - Why Go
 - History of Go
-- نصب Go
+- Installation 
 - Hello World
 - go command (run, build)
 
