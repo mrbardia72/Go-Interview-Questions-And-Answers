@@ -46,8 +46,6 @@
 - https://go.dev/doc
 - https://en.wikipedia.org/wiki/Go_(programming_language)
 
----
-
 ## Language Basics
 
 ### شامل
@@ -59,8 +57,6 @@
 ### شروع یادگیری از:
 - https://go.dev/tour/basics/1
 - https://gobyexample.com/variables
-
----
 
 ## Data Types
 
@@ -78,8 +74,6 @@
 - https://go.dev/tour/basics/11
 - https://gobyexample.com/values
 
----
-
 ## Composite Types
 
 ### شامل
@@ -93,8 +87,6 @@
 - https://gobyexample.com/slices
 - https://gobyexample.com/maps
 
----
-
 ## Structs
 
 ### شامل
@@ -106,8 +98,6 @@
 ### شروع یادگیری از:
 - https://gobyexample.com/structs
 - https://pkg.go.dev/encoding/json
-
----
 
 ## Control Flow
 
@@ -123,8 +113,6 @@
 - https://gobyexample.com/for
 - https://gobyexample.com/switch
 
----
-
 ## Functions
 
 ### شامل
@@ -138,8 +126,6 @@
 ### شروع یادگیری از:
 - https://gobyexample.com/functions
 
----
-
 ## Pointers
 
 ### شامل
@@ -152,8 +138,6 @@
 ### شروع یادگیری از:
 - https://gobyexample.com/pointers
 - https://go.dev/doc/faq#Pointers
-
----
 
 ## Methods & Interfaces
 
@@ -173,8 +157,6 @@
 - https://gobyexample.com/methods
 - https://gobyexample.com/interfaces
 
----
-
 ## Generics
 
 ### شامل
@@ -186,8 +168,6 @@
 
 ### شروع یادگیری از:
 - https://go.dev/doc/tutorial/generics
-
----
 
 ## Code Organization
 
@@ -202,8 +182,6 @@
 ### شروع یادگیری از:
 - https://go.dev/doc/modules
 
----
-
 ## Error Handling
 
 ### شامل
@@ -217,8 +195,6 @@
 ### شروع یادگیری از:
 - https://go.dev/blog/error-handling-and-go
 - https://go.dev/doc/tutorial/error-handling
-
----
 
 ## Concurrency
 
@@ -237,8 +213,6 @@
 - https://gobyexample.com/concurrency
 - https://go.dev/doc/effective_go#concurrency
 
----
-
 ## Context
 
 ### شامل
@@ -249,8 +223,6 @@
 
 ### شروع یادگیری از:
 - https://pkg.go.dev/context
-
----
 
 ## Testing & Benchmarking
 
@@ -266,8 +238,6 @@
 - https://go.dev/doc/tutorial/add-a-test
 - https://gobyexample.com/testing-and-benchmarking
 
----
-
 ## Standard Library
 
 ### بخش‌های مهم
@@ -282,29 +252,23 @@
 ### شروع یادگیری از:
 - https://pkg.go.dev/std
 
----
-
 ## Ecosystem & Libraries
 
 ### CLI
 - cobra
 - urfave/cli
-- bubbletea
 
 ### Logging
 - zap
 - zerolog
 
-### ORM & DB
-- GORM
+###  DB
 - sqlx
 - pgx
 
 ### شروع یادگیری از:
 - https://github.com/spf13/cobra
-- https://gorm.io
 
----
 
 ## Web Development & gRPC
 
@@ -323,8 +287,6 @@
 ### شروع یادگیری از:
 - https://go.dev/doc/articles/wiki/
 - https://grpc.io/docs/languages/go/
-
----
 
 ## Tooling & Performance
 
@@ -345,8 +307,6 @@
 - https://go.dev/doc/tools
 - https://go.dev/blog/pprof
 
----
-
 ## Advanced Topics
 
 ### شامل
@@ -363,8 +323,6 @@
 - https://pkg.go.dev/reflect
 - https://pkg.go.dev/unsafe
 
----
-
 ## جمع‌بندی مسیر پیشنهادی
 
 1. Basics + Data Types  
@@ -376,8 +334,6 @@
 7. Testing + Tooling  
 8. Web / gRPC  
 9. Advanced Topics  
-
----
 
 ## منبع اصلی
 
