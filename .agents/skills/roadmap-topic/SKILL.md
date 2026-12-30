@@ -55,7 +55,7 @@ description: Add, update or move a Go learning topic in roadmap/golang.md and ro
 ## Rules
 
 - Every topic in `golang.md` should be represented in `week_by_week.md` and vice versa. Don't leave the two out of sync.
-- Don't wrap URLs in `<>` to satisfy MD034; bare URLs are the repo's established style (the baseline lint failure is known — see `AGENTS.md`).
+- Don't wrap URLs in `<>` to satisfy MD034; bare URLs are the repo's established style and MD034 is disabled in the config.
 - Make focused edits. Don't reflow unrelated paragraphs or fix unrelated lint errors.
 
 ## Templates

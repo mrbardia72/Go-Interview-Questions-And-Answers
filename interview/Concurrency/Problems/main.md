@@ -8,7 +8,7 @@ Deadlock زمانی رخ می‌دهد که Goroutineها به‌گونه‌ای
 func main() {
     ch := make(chan int)
 
-    ch := - 10
+    ch <- 10
 
     fmt.Println(<-ch)
 }
@@ -131,7 +131,7 @@ Goroutine Profile برای بررسی تعداد و Stack Goroutineهای فعا
 ```go
 var counter int
 
-for i := 0; i &lt; 100; i++ {
+for i := 0; i < 100; i++ {
     go func() {
         counter++
     }()
@@ -160,7 +160,7 @@ for i := 0; i &lt; 100; i++ {
 func main() {
     ch := make(chan int)
 
-    ch :=- 10
+    ch <- 10
 
     fmt.Println(<-ch)
 }
@@ -183,7 +183,7 @@ Main Goroutine قبل از رسیدن به خط Receive روی Send Block می�
 ```go
 func worker(ch chan int) {
     for {
-        value := <--ch
+        value := <-ch
         fmt.Println(value)
     }
 }

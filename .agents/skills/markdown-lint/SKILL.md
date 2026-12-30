@@ -23,20 +23,15 @@ npx --yes markdownlint-cli2 "**/*.md"
 
 ## Understand the config
 
-`.markdownlint-cli2.jsonc` intentionally disables: `MD009`, `MD012`, `MD013`, `MD022`, `MD031`, `MD032`, `MD033`, `MD041`.
+`.markdownlint-cli2.jsonc` intentionally disables: `MD009`, `MD012`, `MD013`, `MD022`, `MD031`, `MD032`, `MD033`, `MD034`, `MD041`.
 It also sets `MD024` to `siblings_only: true` and `MD026` to a custom punctuation set.
 Do not re-enable, "fix" or change these settings unless the user asks.
 
-In particular `MD033` (inline HTML) is off because the interview Q&A relies on raw RTL HTML.
+In particular `MD033` (inline HTML) is off because the interview Q&A relies on raw RTL HTML, and `MD034` (bare URLs) is off because roadmap source lists use bare URLs by convention.
 
-## Current baseline on `main`
+## Lint status
 
-The repo is not lint-clean, so a non-zero exit is expected before you change anything:
-
-- **MD034/no-bare-urls** — 67 hits in `roadmap/golang.md` and `roadmap/week_by_week.md`; source lists use bare URLs by established convention.
-- **MD019/no-multiple-space-atx** — `roadmap/golang.md:265` (`###  DB` has two spaces after the hashes).
-
-Do not mass-fix these unrelated lines or wrap URLs in `<>` unless the user explicitly asks. Report them instead.
+The repo is lint-clean on `main`: the command exits 0. If it reports violations, they were introduced by the change you are validating.
 
 ## Safe fixing rules
 

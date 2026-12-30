@@ -9,7 +9,7 @@
 - Hello World
 - go command (run, build)
 
-### منابع شروع
+### منابع
 - https://go.dev/doc/install
 - https://go.dev/tour/welcome/1
 

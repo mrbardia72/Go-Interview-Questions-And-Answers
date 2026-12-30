@@ -1,4 +1,4 @@
-<h2  dir="rtl" align="right" > 🌱 Go Memory Model چیست؟</h2>
+<h2 dir="rtl"> 🌱 Go Memory Model چیست؟</h2>
 
 <p dir="rtl" align="right">
 Go Memory Model مشخص می‌کند چه تضمین‌هایی درباره مشاهده Memory بین Goroutineهای مختلف وجود دارد و چه زمانی یک Read می‌تواند نتیجه Write انجام‌شده توسط Goroutine دیگر را به‌صورت قابل اتکا مشاهده کند.
@@ -18,7 +18,7 @@ Go Memory Model مشخص می‌کند چه تضمین‌هایی درباره �
 
 ---
 
-<h2 dir="rtl" align="right"> 🌱 Happens-Before چیست؟</h2>
+<h2 dir="rtl"> 🌱 Happens-Before چیست؟</h2>
 
 <p dir="rtl" align="right">
 Happens-Before رابطه‌ای در Memory Model است که مشخص می‌کند یک عملیات از نظر Synchronization قبل از عملیات دیگری قرار دارد.
@@ -38,7 +38,7 @@ Mutex Lock/Unlock و عملیات Channel از مکانیزم‌هایی هست�
 
 ---
 
-<h2 dir="rtl" align="right"> 🌱 Preemption در Go چیست؟</h2>
+<h2 dir="rtl"> 🌱 Preemption در Go چیست؟</h2>
 
 <p dir="rtl" align="right">
 Preemption به این معنی است که Runtime می‌تواند اجرای یک Goroutine را متوقف کند تا Goroutine دیگری فرصت اجرا پیدا کند.

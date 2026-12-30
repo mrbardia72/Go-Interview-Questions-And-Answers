@@ -3,7 +3,7 @@
 ```go
 var counter int
 
-for i := 0; i &lt; 100; i++ {
+for i := 0; i < 100; i++ {
     go func() {
         counter++
     }()
@@ -24,9 +24,9 @@ for i := 0; i &lt; 100; i++ {
 func main() {
     ch := make(chan int)
 
-    ch &lt;- 10
+    ch <- 10
 
-    fmt.Println(&lt;-ch)
+    fmt.Println(<-ch)
 }
 ```
 <p dir="rtl">
@@ -40,10 +40,10 @@ func main() {
     ch := make(chan int)
 
     go func() {
-        ch &lt;- 10
+        ch <- 10
     }()
 
-    fmt.Println(&lt;-ch)
+    fmt.Println(<-ch)
 }
 ```
 <p dir="rtl">
@@ -63,7 +63,7 @@ Goroutine دوم مقدار 10 را روی Channel ارسال می‌کند و M
 ```go
 func worker(ch chan int) {
     for {
-        value := &lt;-ch
+        value := <-ch
         fmt.Println(value)
     }
 }
@@ -85,12 +85,12 @@ Worker هیچ مکانیزمی برای پایان ندارد و ممکن است
 ```go
 jobs := make(chan Job)
 
-for i := 0; i &lt; 5; i++ {
+for i := 0; i < 5; i++ {
     go worker(jobs)
 }
 
 for _, job := range jobsList {
-    jobs &lt;- job
+    jobs <- job
 }
 
 close(jobs)
@@ -110,7 +110,7 @@ Workerها باید Jobها را از Channel دریافت کنند و پس از
 </p>
 
 ```go
-func merge(ch1, ch2 &lt;-chan int) &lt;-chan int {
+func merge(ch1, ch2 <-chan int) <-chan int {
     out := make(chan int)
 
     go func() {
@@ -118,19 +118,19 @@ func merge(ch1, ch2 &lt;-chan int) &lt;-chan int {
 
         for ch1 != nil || ch2 != nil {
             select {
-            case v, ok := &lt;-ch1:
+            case v, ok := <-ch1:
                 if !ok {
                     ch1 = nil
                     continue
                 }
-                out &lt;- v
+                out <- v
 
-            case v, ok := &lt;-ch2:
+            case v, ok := <-ch2:
                 if !ok {
                     ch2 = nil
                     continue
                 }
-                out &lt;- v
+                out <- v
             }
         }
     }()
@@ -178,7 +178,7 @@ ticker := time.NewTicker(time.Second / 10)
 defer ticker.Stop()
 
 for _, job := range jobs {
-    &lt;-ticker.C
+    <-ticker.C
     process(job)
 }
 ```
@@ -196,11 +196,11 @@ for _, job := range jobs {
 sem := make(chan struct{}, 10)
 
 for _, task := range tasks {
-    sem &lt;- struct{}{}
+    sem <- struct{}{}
 
     go func(task Task) {
         defer func() {
-            &lt;-sem
+            <-sem
         }()
 
         process(task)
@@ -214,9 +214,9 @@ for _, task := range tasks {
 <h2 dir="rtl"> 🌱 این برنامه Goroutine Leak دارد یا خیر؟</h2>
 
 ```go
-func worker(ch &lt;-chan int) {
+func worker(ch <-chan int) {
     for {
-        value := &lt;-ch
+        value := <-ch
         process(value)
     }
 }

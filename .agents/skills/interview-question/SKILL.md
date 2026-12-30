@@ -13,6 +13,7 @@ description: Add or edit a Go interview question and answer in interview/<Catego
    - `interview/Types/{Fundamentals,Collections,Pointers,Interfaces,Memory,Advanced}/main.md`
 3. If no existing topic fits, create a new directory `<Category>/<Topic>/` with a `main.md` file. Ask the user only if the category/topic choice is genuinely ambiguous.
 4. Read the target file (at least its last 1–2 questions) to match its local style: numbering, separators, heading attributes, and how answers are structured.
+5. Search the other `interview/**/main.md` files for the same question title before adding a new one; some topics overlap (notably `Concurrency/Problems` and `Concurrency/Challenges`).
 
 ## Format rules
 

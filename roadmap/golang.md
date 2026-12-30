@@ -262,7 +262,7 @@
 - zap
 - zerolog
 
-###  DB
+### DB
 - sqlx
 - pgx
 

@@ -11,7 +11,7 @@ Jobs
   +---- Worker 2
   +---- Worker 3
   +---- Worker 4
-  ```
+```
 <p dir="rtl">
 به جای اینکه برای هر Job یک Goroutine جدید ایجاد کنیم، تعداد محدودی Worker ایجاد می‌کنیم. این کار می‌تواند تعداد عملیات همزمان و مصرف منابع را کنترل کند.
 </p>
@@ -104,7 +104,7 @@ ticker := time.NewTicker(time.Second / 10)
 defer ticker.Stop()
 
 for _, job := range jobs {
-    &lt;-ticker.C
+    <-ticker.C
     process(job)
 }
 ```
@@ -126,7 +126,7 @@ Rate Limiting با Concurrency Limiting یکسان نیست. Concurrency Limitin
 ```go
 jobs := make(chan Job)
 
-for i := 0; i &lt; 10; i++ {
+for i := 0; i < 10; i++ {
     go worker(jobs)
 }
 ```
@@ -138,11 +138,11 @@ for i := 0; i &lt; 10; i++ {
 ```go
 sem := make(chan struct{}, 10)
 
-sem &lt;- struct{}{}
+sem <- struct{}{}
 
 go func() {
     defer func() {
-        &lt;-sem
+        <-sem
     }()
 
     process()

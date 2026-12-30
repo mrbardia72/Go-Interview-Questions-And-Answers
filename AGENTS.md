@@ -55,8 +55,8 @@ Instructions for coding agents working in this repository.
   npx --yes markdownlint-cli2 "**/*.md"
   ```
 
-  Fix violations introduced by your change; leave pre-existing ones alone. The baseline on `main` already fails (see "Known pre-existing issues" below), so a non-zero exit does not necessarily mean your change caused it — diff against a baseline run when in doubt.
-- Rules disabled in `.markdownlint-cli2.jsonc` (do not "fix" unless asked): MD009, MD012, MD013, MD022, MD031, MD032, MD033, MD041; MD024 is `siblings_only: true`; MD026 uses a custom punctuation set.
+  Fix violations introduced by your change; the repo is lint-clean on `main`, so any reported issue comes from your change.
+- Rules disabled in `.markdownlint-cli2.jsonc` (do not "fix" unless asked): MD009, MD012, MD013, MD022, MD031, MD032, MD033, MD034, MD041; MD024 is `siblings_only: true`; MD026 uses a custom punctuation set. MD034 is off because source lists use bare URLs by convention.
 - Do not commit or create branches unless the user asks.
 - Commit messages: short imperative English (e.g. `Add Goroutine leak question to Channels`); `chore:`/`docs:` prefixes appear in history and are fine.
 
@@ -68,16 +68,12 @@ Project-local skills live in `.agents/skills/`:
 - `roadmap-topic` — add/update roadmap topics and weekly schedule entries.
 - `markdown-lint` — run markdownlint and fix violations safely.
 
-## Known pre-existing issues
+## Known style inconsistencies
 
-These are real problems in the repo. Report them if relevant, but do not silently rewrite files unrelated to the task:
+These are existing stylistic differences (not bugs). Don't mass-reformat unrelated files, but keep them in mind:
 
-- `README.md`: the `## 📋 Table of Contents` section is empty and does not link to `roadmap/` or `interview/`.
-- `markdownlint` currently fails on `main`:
-  - **MD034/no-bare-urls** — 67 hits, all in `roadmap/golang.md` and `roadmap/week_by_week.md` (source lists use bare URLs by existing convention). Don't rewrite them or add `MD034: false` to the config unless the user asks.
-  - **MD019/no-multiple-space-atx** — `roadmap/golang.md:265` (`###  DB` has two spaces after the hashes).
-- `interview/Types/Advanced/main.md` line 24: the closing code fence is prefixed with two ZWJ (U+200D) characters (`\u200d\u200d``` `), so the fence never closes.
-- `interview/Types/Memory/main.md` line 50: a stray ` ``` ` sits at the end of a text line.
-- `interview/Concurrency/Patterns/main.md` line 14: a closing fence is indented by two spaces.
-- `interview/Concurrency/Advanced/main.md`: headings use `align="right"` and irregular attribute spacing, unlike the other Concurrency files.
-- Question numbering (Types vs Concurrency), `---` separators, and single-line HTML Q&A blocks are inconsistent across files.
+- Question numbering: `interview/Types/**` use `🌱 N:`; `interview/Concurrency/**` are unnumbered.
+- `---` separators between questions are optional and inconsistent.
+- Paragraph layout: `interview/Concurrency/**` puts paragraph text on its own lines (`<p dir="rtl">` / text / `</p>`), while `interview/Types/**` keeps it on one line (`<p dir="rtl">...` `</p>`).
+- `interview/Concurrency/Problems` and `interview/Concurrency/Challenges` each contain questions with the same titles (`چرا این کد Deadlock می‌شود؟`, `این Worker چه مشکلی دارد؟`) but different answers.
+- `roadmap/golang.md` uses CRLF line endings; all other files use LF.

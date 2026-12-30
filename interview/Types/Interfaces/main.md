@@ -42,15 +42,21 @@ func MakeSpeak(s Speaker) {
 }
 ```
 
-<h2 dir="rtl"> 🌱 3: Interface در Go چیست؟</h2> <p dir="rtl"> Interface یک Type است که مجموعه‌ای از Methodها را تعریف می‌کند. </p>
+<h2 dir="rtl"> 🌱 3: Interface در Go چیست؟</h2>
+
+<p dir="rtl"> Interface یک Type است که مجموعه‌ای از Methodها را تعریف می‌کند. </p>
 
 ```go
 type Reader interface {
     Read(p []byte) (n int, err error)
 }
 ```
-<p dir="rtl"> هر Typeای که تمام Methodهای موردنیاز Interface را داشته باشد، به صورت Implicit آن Interface را پیاده‌سازی می‌کند. </p> <p dir="rtl"> برای پیاده‌سازی Interface نیازی به عبارتی مانند <code>implements</code> وجود ندارد. </p>
-<h2 dir="rtl"> 🌱 4: Interface Embedding چیست؟</h2> <p dir="rtl"> در Go می‌توان یک Interface را داخل Interface دیگری Embed کرد. </p>
+<p dir="rtl"> هر Typeای که تمام Methodهای موردنیاز Interface را داشته باشد، به صورت Implicit آن Interface را پیاده‌سازی می‌کند. </p>
+
+<p dir="rtl"> برای پیاده‌سازی Interface نیازی به عبارتی مانند <code>implements</code> وجود ندارد. </p>
+<h2 dir="rtl"> 🌱 4: Interface Embedding چیست؟</h2>
+
+<p dir="rtl"> در Go می‌توان یک Interface را داخل Interface دیگری Embed کرد. </p>
 
 ```go
 type Printer interface {
@@ -67,7 +73,9 @@ type PrinterScanner interface {
 }
 ```
 <p dir="rtl"> در این حالت Methodهای Interfaceهای داخلی بخشی از Method Set مربوط به Interface بیرونی می‌شوند. </p>
-<h2 dir="rtl"> 🌱 5: Interface Composition چیست؟</h2> <p dir="rtl"> Interface Composition یعنی ساخت یک Interface جدید از ترکیب چند رفتار مختلف. </p>
+<h2 dir="rtl"> 🌱 5: Interface Composition چیست؟</h2>
+
+<p dir="rtl"> Interface Composition یعنی ساخت یک Interface جدید از ترکیب چند رفتار مختلف. </p>
 
 ```go
 type Reader interface {
@@ -84,8 +92,20 @@ type ReadWriter interface {
 }
 ```
 <p dir="rtl"> در Go معمولاً Interface Composition از طریق Interface Embedding انجام می‌شود. </p>
-<h2 dir="rtl"> 🌱 6: تفاوت Interface Embedding و Interface Composition چیست؟</h2> <p dir="rtl"> این دو مفهوم بسیار به یکدیگر مرتبط هستند. </p> <p dir="rtl"> <b>Interface Embedding</b> یعنی قرار دادن یک Interface داخل Interface دیگر. </p> <p dir="rtl"> <b>Interface Composition</b> مفهوم بزرگ‌تری است که به ساخت یک Interface جدید از ترکیب چند رفتار اشاره دارد. </p> <p dir="rtl"> در Go، Embedding یکی از روش‌های اصلی برای انجام Interface Composition است. </p>
-<h2 dir="rtl"> 🌱 7: چند Interface مهم در کتابخانه استاندارد Go کدام هستند؟</h2> <p dir="rtl"> چند Interface بسیار مهم در Standard Library عبارت‌اند از: </p> <p dir="rtl"><b>io.Reader</b></p>
+<h2 dir="rtl"> 🌱 6: تفاوت Interface Embedding و Interface Composition چیست؟</h2>
+
+<p dir="rtl"> این دو مفهوم بسیار به یکدیگر مرتبط هستند. </p>
+
+<p dir="rtl"> <b>Interface Embedding</b> یعنی قرار دادن یک Interface داخل Interface دیگر. </p>
+
+<p dir="rtl"> <b>Interface Composition</b> مفهوم بزرگ‌تری است که به ساخت یک Interface جدید از ترکیب چند رفتار اشاره دارد. </p>
+
+<p dir="rtl"> در Go، Embedding یکی از روش‌های اصلی برای انجام Interface Composition است. </p>
+<h2 dir="rtl"> 🌱 7: چند Interface مهم در کتابخانه استاندارد Go کدام هستند؟</h2>
+
+<p dir="rtl"> چند Interface بسیار مهم در Standard Library عبارت‌اند از: </p>
+
+<p dir="rtl"><b>io.Reader</b></p>
 
 ```go
 type Reader interface {

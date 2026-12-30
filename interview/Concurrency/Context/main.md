@@ -14,10 +14,10 @@ Goroutine می‌تواند با بررسی <code>ctx.Done()</code> متوجه �
 
 ```go
 select {
-case &lt;-ctx.Done():
+case <-ctx.Done():
     return
 
-case job := &lt;-jobs:
+case job := <-jobs:
     process(job)
 }
 ```
@@ -55,16 +55,16 @@ ctx, cancel := context.WithCancel(context.Background())
 go func() {
     for {
         select {
-        case &lt;-ctx.Done():
+        case <-ctx.Done():
             return
 
-        case job := &lt;-jobs:
+        case job := <-jobs:
             process(job)
         }
     }
 }()
 
-cancel()</code></pre>
+cancel()
 ```
 <p dir="rtl">
 با فراخوانی <code>cancel</code> سیگنال توقف ارسال می‌شود و Goroutine در اولین فرصت مناسب از Loop خارج می‌شود.
@@ -86,10 +86,10 @@ cancel()</code></pre>
 
 ```go
 select {
-case result := &lt;-resultCh:
+case result := <-resultCh:
     process(result)
 
-case &lt;-ctx.Done():
+case <-ctx.Done():
     return
 }
 ```

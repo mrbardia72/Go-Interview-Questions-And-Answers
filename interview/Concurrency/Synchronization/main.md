@@ -10,7 +10,7 @@
 
 ```go
 mu.RLock()
-defer mu.RUnlock()</code></pre>
+defer mu.RUnlock()
 ```
 <p dir="rtl">
 چند Reader می‌توانند همزمان Read Lock داشته باشند، اما Writer به دسترسی انحصاری نیاز دارد.
@@ -31,7 +31,7 @@ var wg sync.WaitGroup
 
 wg.Add(3)
 
-for i := 0; i &lt; 3; i++ {
+for i := 0; i < 3; i++ {
     go func() {
         defer wg.Done()
         // work
@@ -80,7 +80,7 @@ Package <code>sync/atomic</code> عملیات Atomic روی متغیرهای م�
 </p>
 
 ```go
-atomic.AddInt64(&amp;counter, 1)</code></pre>
+atomic.AddInt64(&counter, 1)
 ```
 <p dir="rtl">
 Atomic برای Stateهای ساده مانند Counter، Flag یا برخی Pointerها مفید است.
@@ -117,7 +117,7 @@ Lock(B)
 
 Goroutine 2:
 Lock(B)
-Lock(A)</code></pre>
+Lock(A)
 ```
 <p dir="rtl">
 ممکن است Goroutine اول Lock A را بگیرد و منتظر B باشد، در حالی که Goroutine دوم B را گرفته و منتظر A باشد.

@@ -5,6 +5,29 @@ A comprehensive collection of best practices, design patterns, and learning reso
 
 ## 📋 Table of Contents
 
+- [About](#-about)
+- **Roadmap**
+  - [Full Go Roadmap](roadmap/golang.md)
+  - [Week-by-Week Study Plan](roadmap/week_by_week.md)
+- **Interview Questions**
+  - **Concurrency**
+    - [Fundamentals](interview/Concurrency/Fundamentals/main.md)
+    - [Channels](interview/Concurrency/Channels/main.md)
+    - [Synchronization](interview/Concurrency/Synchronization/main.md)
+    - [Context](interview/Concurrency/Context/main.md)
+    - [Patterns](interview/Concurrency/Patterns/main.md)
+    - [Problems](interview/Concurrency/Problems/main.md)
+    - [Challenges](interview/Concurrency/Challenges/main.md)
+    - [Advanced](interview/Concurrency/Advanced/main.md)
+  - **Types**
+    - [Fundamentals](interview/Types/Fundamentals/main.md)
+    - [Collections](interview/Types/Collections/main.md)
+    - [Pointers](interview/Types/Pointers/main.md)
+    - [Interfaces](interview/Types/Interfaces/main.md)
+    - [Memory](interview/Types/Memory/main.md)
+    - [Advanced](interview/Types/Advanced/main.md)
+- [Contributing](#-contributing)
+
 ## 🎯 About
 
 This repository contains a curated collection of documentation, guides, and best practices for software development. It's designed to help developers improve their programming skills, master software architecture, and prepare for technical interviews. The content is particularly valuable for Go developers and those preparing for technical interviews.

@@ -106,10 +106,10 @@ Nil Channel در ترکیب با <code>select</code> کاربرد مهمی دا�
 
 ```go
 select {
-case value := &lt;-ch1:
+case value := <-ch1:
     fmt.Println(value)
 
-case value := &lt;-ch2:
+case value := <-ch2:
     fmt.Println(value)
 
 default:
