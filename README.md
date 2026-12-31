@@ -26,6 +26,11 @@ A comprehensive collection of best practices, design patterns, and learning reso
     - [Interfaces](interview/Types/Interfaces/main.md)
     - [Memory](interview/Types/Memory/main.md)
     - [Advanced](interview/Types/Advanced/main.md)
+- **Release History**
+  - [Overview](history/release/README.md)
+  - [Go 1.28 (draft)](history/release/go1.28.md)
+  - [Go 1.27](history/release/go1.27.md)
+  - [Go 1.26](history/release/go1.26.md)
 - [Contributing](#-contributing)
 
 ## 🎯 About

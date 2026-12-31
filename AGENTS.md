@@ -22,6 +22,7 @@ Instructions for coding agents working in this repository.
 | `.github/workflows/markdown-check.yml` | CI: runs markdownlint on push/PR to `main` (Node 22). |
 | `Makefile` | Local tasks: lint, link/content checks, CI simulation, act wrapper, git hook installer. |
 | `scripts/` | Node scripts used by the Makefile (`check-links.mjs`, `check-content.mjs`). |
+| `history/release/` | Persian summaries of recent Go release notes (`go1.26.md`, `go1.27.md`, `go1.28.md`) plus an index `README.md`. |
 | `.agents/skills/` | Project-local agent skills (see "Skills" below). |
 
 ## Content conventions
@@ -46,6 +47,13 @@ Instructions for coding agents working in this repository.
 - `week_by_week.md` follows: `## Week N – <title>` → `### موضوعات` (bullet list) → `### منابع` (links).
 - Prefer official sources: `go.dev/doc`, `go.dev/tour`, `gobyexample.com`, `pkg.go.dev`, `go.dev/blog`, `roadmap.sh`.
 - Keep both roadmap files in sync: a topic added/removed in `golang.md` must be reflected in the matching week of `week_by_week.md` and vice versa.
+
+### Release history (`history/release/`)
+
+- One file per Go release, e.g. `go1.26.md`, with a Persian summary of the official release notes.
+- Keep each file's source link to `https://go.dev/doc/go1.N` and follow the section structure: `خلاصه سریع`, `تغییرات زبان`, `ابزارها`, `Runtime`, `کتابخانه استاندارد`, `Ports`.
+- Mark unreleased versions clearly as draft/پیش‌نویس and note the expected release date; do not present draft notes as final.
+- Update the `README.md` index in the folder (and the root `README.md` TOC) when adding a version.
 
 ## Rules for agents
 
