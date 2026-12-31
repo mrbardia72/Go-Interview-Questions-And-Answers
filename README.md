@@ -9,12 +9,50 @@ A comprehensive collection of best practices, design patterns, and learning reso
 - **Roadmap**
   - [Full Go Roadmap](roadmap/golang.md)
   - [Week-by-Week Study Plan](roadmap/week_by_week.md)
+- **Learning Guides**
+  - [Overview](guides/README.md)
+  - **Basics**
+    - [Overview](guides/basics/README.md)
+    - [Syntax, Variables & Data Types](guides/basics/syntax-and-types.md)
+    - [Functions, Structs, Collections & Packages](guides/basics/functions-structs-collections.md)
+  - **Advanced**
+    - [Overview](guides/advanced/README.md)
+    - [Interfaces & Generics](guides/advanced/interfaces-and-generics.md)
+    - [Error Handling](guides/advanced/error-handling.md)
+    - [Concurrency & Context](guides/advanced/concurrency-and-context.md)
+    - [Memory Management](guides/advanced/memory-management.md)
+  - **Standard Library**
+    - [Overview](guides/stdlib/README.md)
+    - [Common Packages](guides/stdlib/common-packages.md)
+    - [io, os & filepath](guides/stdlib/io-os-filepath.md)
+    - [encoding/json](guides/stdlib/encoding-json.md)
+    - [net/http](guides/stdlib/net-http.md)
+    - [database/sql](guides/stdlib/database-sql.md)
+    - [Testing & Benchmarking](guides/stdlib/testing.md)
+  - **Best Practices & Architecture**
+    - [Overview](guides/practices/README.md)
+    - [Coding Style](guides/practices/coding-style.md)
+    - [Project Structure](guides/practices/project-structure.md)
+    - [Design Patterns & Clean Architecture](guides/practices/design-patterns-and-clean-architecture.md)
+    - [Performance](guides/practices/performance.md)
+  - **Ecosystem**
+    - [Overview](guides/ecosystem/README.md)
+    - [Debugging & Profiling](guides/ecosystem/debugging-profiling.md)
+    - [HTTP & gRPC](guides/ecosystem/http-grpc.md)
+    - [Databases](guides/ecosystem/databases.md)
+    - [Tools & Libraries](guides/ecosystem/tools-and-libraries.md)
+  - **Exercises**
+    - [Exercises & Projects](guides/exercises/README.md)
 - **Go Command Handbook**
   - [Overview](go-command-handbook/README.md)
   - [go mod](go-command-handbook/go-mod.md)
   - [go test](go-command-handbook/go-test.md)
   - [go build](go-command-handbook/go-build.md)
   - [go run](go-command-handbook/go-run.md)
+  - [go install](go-command-handbook/go-install.md)
+  - [go env](go-command-handbook/go-env.md)
+  - [go doc](go-command-handbook/go-doc.md)
+  - [go generate](go-command-handbook/go-generate.md)
 - **Interview Questions**
   - **Concurrency**
     - [Fundamentals](interview/Concurrency/Fundamentals/main.md)

@@ -6,6 +6,9 @@
     "MD013": false,
     "MD033": false,
     "MD034": false,
+    "MD010": {
+      "code_blocks": false
+    },
     "MD009":false,
     "MD022":false,
     "MD032":false,

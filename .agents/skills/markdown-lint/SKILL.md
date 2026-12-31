@@ -24,7 +24,7 @@ npx --yes markdownlint-cli2 "**/*.md"
 ## Understand the config
 
 `.markdownlint-cli2.jsonc` intentionally disables: `MD009`, `MD012`, `MD013`, `MD022`, `MD031`, `MD032`, `MD033`, `MD034`, `MD041`.
-It also sets `MD024` to `siblings_only: true` and `MD026` to a custom punctuation set.
+It also sets `MD024` to `siblings_only: true`, `MD026` to a custom punctuation set, and `MD010` to ignore tabs inside code blocks (`code_blocks: false`) so Makefile examples can use real tabs.
 Do not re-enable, "fix" or change these settings unless the user asks.
 
 In particular `MD033` (inline HTML) is off because the interview Q&A relies on raw RTL HTML, and `MD034` (bare URLs) is off because roadmap source lists use bare URLs by convention.
@@ -38,7 +38,7 @@ The repo is lint-clean on `main`: the command exits 0. If it reports violations,
 - Fix only violations in lines/files you changed for the current task.
 - Never convert RTL HTML (`<h2 dir="rtl">`, `<p dir="rtl">`, `<ul dir="rtl">`) to Markdown headings, paragraphs or lists.
 - Never translate, reword or reflow Persian content just to quiet a rule.
-- Never remove RLM (U+200F) from the start of a block in `roadmap/*.md`, `history/release/*.md`, `tools/lint/*.md` or `go-command-handbook/*.md`; it is intentional and keeps those blocks right-to-left (`make content-check` enforces it).
+- Never remove RLM (U+200F) from the start of a block in `roadmap/*.md`, `history/release/*.md`, `tools/lint/*.md`, `go-command-handbook/*.md` or `guides/**/*.md`; it is intentional and keeps those blocks right-to-left (`make content-check` enforces it).
 - Code fences must be closed by a bare ` ``` ` at column 0 — no indentation, trailing text or invisible characters.
 
 ## Common enabled rules and safe fixes

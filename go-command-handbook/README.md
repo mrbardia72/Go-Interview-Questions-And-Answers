@@ -8,6 +8,10 @@
 - ‏[go test](go-test.md) — اجرای تست، Coverage، Benchmark، Fuzz و Profiling
 - ‏[go build](go-build.md) — کامپایل و ساخت خروجی اجرایی
 - ‏[go run](go-run.md) — اجرای مستقیم برنامه‌های Go
+- ‏[go install](go-install.md) — کامپایل و نصب ابزارها و برنامه‌ها
+- ‏[go env](go-env.md) — تنظیمات و متغیرهای محیطی Go
+- ‏[go doc](go-doc.md) — مشاهدهٔ مستندات Packageها و Symbolها
+- ‏[go generate](go-generate.md) — تولید کد با Directiveها
 
 ## الگوهای Package
 

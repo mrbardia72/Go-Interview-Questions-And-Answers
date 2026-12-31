@@ -4,8 +4,8 @@ Instructions for coding agents working in this repository.
 
 ## Repository overview
 
-- Documentation-only repo (no Go module, no build step): Persian (Farsi) Go interview prep content.
-- Two parts: a learning roadmap (`roadmap/`) and topic-wise interview Q&A (`interview/`).
+- Documentation-only repo (no Go module, no build step): Persian (Farsi) Go learning and interview prep content.
+- Main parts: structured learning guides (`guides/`), a learning roadmap (`roadmap/`), topic-wise interview Q&A (`interview/`), a command handbook (`go-command-handbook/`), Go linting tool guides (`tools/lint/`) and release history (`history/release/`).
 - Content language is **Persian, right-to-left**. Technical terms, identifiers and code stay in English/LTR.
 - Root `README.md` and commit messages are in English.
 
@@ -16,6 +16,7 @@ Instructions for coding agents working in this repository.
 | `README.md` | Entry point (English). |
 | `roadmap/golang.md` | Full Go roadmap aligned with <https://roadmap.sh/golang>. |
 | `roadmap/week_by_week.md` | 20-week study plan mirroring the roadmap. |
+| `guides/` | Structured learning guides (beginner → advanced): `basics/`, `advanced/`, `stdlib/`, `practices/`, `ecosystem/`, `exercises/` with index `guides/README.md`. |
 | `interview/Concurrency/<Topic>/main.md` | Concurrency Q&A: `Fundamentals`, `Channels`, `Synchronization`, `Context`, `Patterns`, `Problems`, `Challenges`, `Advanced`. |
 | `interview/Types/<Topic>/main.md` | Types Q&A: `Fundamentals`, `Collections`, `Pointers`, `Interfaces`, `Memory`, `Advanced`. |
 | `.markdownlint-cli2.jsonc` | markdownlint config. |
@@ -60,7 +61,7 @@ Instructions for coding agents working in this repository.
 ### RTL direction in Markdown
 
 - `interview/**/main.md` uses raw HTML with explicit `dir="rtl"` on every block; no extra marks are needed there.
-- `roadmap/*.md`, `history/release/*.md`, `tools/lint/*.md` and `go-command-handbook/*.md` are plain Markdown. Any heading, paragraph, list item or blockquote whose first strong character would resolve left-to-right (Latin text, code span, URL, digits only) must start with RLM (U+200F) right after the Markdown marker, so renderers don't auto-flip it to LTR:
+- `roadmap/*.md`, `history/release/*.md`, `tools/lint/*.md`, `go-command-handbook/*.md` and `guides/**/*.md` are plain Markdown. Any heading, paragraph, list item or blockquote whose first strong character would resolve left-to-right (Latin text, code span, URL, digits only) must start with RLM (U+200F) right after the Markdown marker, so renderers don't auto-flip it to LTR:
 
   ```markdown
   ## ‏Week 1 – آشنایی و محیط توسعه
@@ -79,9 +80,16 @@ Instructions for coding agents working in this repository.
 
 ### Command handbook (`go-command-handbook/`)
 
-- One file per Go command (`go-mod.md`, `go-test.md`, `go-build.md`, `go-run.md`) plus an index `README.md`.
+- One file per Go command (`go-mod.md`, `go-test.md`, `go-build.md`, `go-run.md`, `go-install.md`, `go-env.md`, `go-doc.md`, `go-generate.md`) plus an index `README.md`.
 - Each file covers syntax, important flags/subcommands, practical examples in `sh` fences, and common pitfalls.
 - Keep flags and behavior accurate against `go help <command>` / `go help <command> <subcommand>` for a current Go release.
+
+### Learning guides (`guides/`)
+
+- `guides/README.md` is the learning-path index; `basics/`, `advanced/`, `stdlib/`, `practices/`, `ecosystem/` and `exercises/` each have their own `README.md`.
+- Each topic file explains the concept, gives runnable `go`/`sh` examples, Best Practices/pitfalls, a `## تمرین` section and `## منابع رسمی` links.
+- Do not duplicate deep interview Q&A (`interview/`), command flags (`go-command-handbook/`), lint tools (`tools/lint/`) or release notes (`history/release/`); link to them instead.
+- Prefer standard-library-first examples; mention the Go version when using newer features.
 
 ## Rules for agents
 
@@ -95,7 +103,7 @@ Instructions for coding agents working in this repository.
 
   This runs markdownlint plus the relative-link and code-fence/content checks. `make lint` runs only markdownlint.
   Fix violations introduced by your change; the repo is lint-clean on `main`, so any reported issue comes from your change.
-- Rules disabled in `.markdownlint-cli2.jsonc` (do not "fix" unless asked): MD009, MD012, MD013, MD022, MD031, MD032, MD033, MD034, MD041; MD024 is `siblings_only: true`; MD026 uses a custom punctuation set. MD034 is off because source lists use bare URLs by convention.
+- Rules disabled in `.markdownlint-cli2.jsonc` (do not "fix" unless asked): MD009, MD012, MD013, MD022, MD031, MD032, MD033, MD034, MD041; MD024 is `siblings_only: true`; MD026 uses a custom punctuation set; MD010 ignores tabs inside code blocks (`code_blocks: false`) so Makefile examples can use real tabs. MD034 is off because source lists use bare URLs by convention.
 - Do not commit or create branches unless the user asks.
 - Commit messages: short imperative English (e.g. `Add Goroutine leak question to Channels`); `chore:`/`docs:` prefixes appear in history and are fine.
 
