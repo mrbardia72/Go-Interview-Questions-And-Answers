@@ -1,0 +1,51 @@
+# Lint workflow for Go projects using golangci-lint.
+#
+# Copy to .github/workflows/lint.yml.
+# The action runs golangci-lint in a separate job so it runs in parallel with
+# tests, and reports issues as GitHub annotations.
+#
+# Prerequisites:
+#   - go.mod at the repository root
+#   - Optional: a .golangci.yml / .golangci.yaml configuration file
+#
+# Dependabot or Renovate can keep the action and golangci-lint versions updated.
+
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # Uncomment if you enable `only-new-issues` below (the action reads PR metadata).
+  # pull-requests: read
+
+concurrency:
+  group: lint-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  golangci-lint:
+    name: golangci-lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Run golangci-lint
+        uses: golangci/golangci-lint-action@v9
+        with:
+          # Pin the linter version for reproducible results.
+          version: v2.16
+          args: --timeout=5m
+          # Show only issues introduced by the change (requires pull-requests: read above).
+          # only-new-issues: true

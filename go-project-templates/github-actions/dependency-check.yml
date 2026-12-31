@@ -1,0 +1,72 @@
+# Dependency Check workflow for Go projects.
+#
+# Copy to .github/workflows/dependency-check.yml.
+# It verifies go.mod/go.sum, checks for un-tidied modules and outdated
+# dependencies, and runs govulncheck (Go vulnerability database).
+#
+# Notes:
+#   - `go mod tidy -diff` requires Go 1.23 or newer (read from go.mod).
+#   - On older Go, replace it with:
+#       go mod tidy && git diff --exit-code go.mod go.sum
+#   - govulncheck exits non-zero when known vulnerabilities affect your code;
+#     adjust `continue-on-error` if you only want a warning.
+
+name: Dependency Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly on Monday at 06:00 UTC.
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deps-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mod-check:
+    name: go.mod checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Verify module checksums
+        run: go mod verify
+
+      - name: Check go.mod/go.sum are tidy
+        run: go mod tidy -diff
+
+      - name: List available module updates
+        run: go list -u -m all
+
+  govulncheck:
+    name: govulncheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Install govulncheck
+        run: go install golang.org/x/vuln/cmd/govulncheck@latest
+
+      - name: Run govulncheck
+        run: '"$(go env GOPATH)/bin/govulncheck" ./...'

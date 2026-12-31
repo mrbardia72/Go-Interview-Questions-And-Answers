@@ -1,0 +1,58 @@
+# CI workflow for Go projects.
+#
+# Copy to .github/workflows/ci.yml.
+# It checks formatting, runs `go vet`, and runs all tests with the race
+# detector and the test cache disabled.
+#
+# Prerequisites:
+#   - go.mod at the repository root
+#   - Go version from go.mod (actions/setup-go reads go-version-file)
+#
+# Note: `go test -race` requires CGO to be available on the runner (gcc is
+# preinstalled on ubuntu-latest). If your project disables CGO, remove -race.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Least privilege: CI only needs to read the repository contents.
+permissions:
+  contents: read
+
+# Cancel superseded runs for the same branch/PR.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Check formatting (gofmt)
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then
+            echo "These files need gofmt:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: Run tests (race detector, no test cache)
+        run: go test -race -count=1 ./...

@@ -1,0 +1,125 @@
+# Release workflow for Go projects.
+#
+# Copy to .github/workflows/release.yml.
+# Triggered by pushing a tag like v1.2.3:
+#   git tag v1.2.3 && git push origin v1.2.3
+#
+# It builds release archives for several platforms, creates checksums,
+# and publishes a GitHub Release using the built-in GITHUB_TOKEN.
+# No third-party release action is required (uses the preinstalled `gh` CLI).
+#
+# Customize:
+#   - APP_NAME / PKG at the top of the file
+#   - the matrix `include` list
+#   - archive naming and optional -ldflags version injection
+
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+# Default to read-only; only the publish job gets write access.
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  APP_NAME: app
+  PKG: ./cmd/app
+
+jobs:
+  build:
+    name: Build (${{ matrix.goos }}/${{ matrix.goarch }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - goos: linux
+            goarch: amd64
+          - goos: linux
+            goarch: arm64
+          - goos: darwin
+            goarch: amd64
+          - goos: darwin
+            goarch: arm64
+          - goos: windows
+            goarch: amd64
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Build and package
+        env:
+          CGO_ENABLED: "0"
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+        run: |
+          set -euo pipefail
+          # Replace "/" in tag names so archive names stay portable.
+          version="${GITHUB_REF_NAME//\//-}"
+          mkdir -p dist
+          bin="${APP_NAME}"
+          if [ "$GOOS" = "windows" ]; then
+            bin="${bin}.exe"
+          fi
+          go build -trimpath -ldflags="-s -w" -o "dist/${bin}" "$PKG"
+
+          base="${APP_NAME}_${version}_${GOOS}_${GOARCH}"
+          if [ "$GOOS" = "windows" ]; then
+            (cd dist && zip "${base}.zip" "$bin")
+          else
+            tar -C dist -czf "dist/${base}.tar.gz" "$bin"
+          fi
+          rm "dist/${bin}"
+
+      - name: Upload packaged artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-${{ matrix.goos }}-${{ matrix.goarch }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    # Only this job needs permission to create the release.
+    permissions:
+      contents: write
+    steps:
+      - name: Download all release artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: dist
+          pattern: release-*
+          merge-multiple: true
+
+      - name: Generate checksums
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum * > checksums.txt
+          cat checksums.txt
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release create "${GITHUB_REF_NAME}" dist/* \
+            -R "${GITHUB_REPOSITORY}" \
+            --title "${GITHUB_REF_NAME}" \
+            --generate-notes

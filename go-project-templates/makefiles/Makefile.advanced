@@ -1,0 +1,111 @@
+# Makefile.advanced — Makefile for larger Go projects with cross-compilation,
+# security checks and generated-code support.
+#
+# How to use:
+#   cp go-project-templates/makefiles/Makefile.advanced Makefile
+#   make help
+#
+# Expected layout: main package in ./cmd/<APP_NAME>. Override PKG for other layouts.
+# Useful overrides:
+#   APP_NAME=api PKG=./cmd/api
+#   PLATFORMS="linux/amd64 linux/arm64 darwin/arm64 windows/amd64"
+#   VERSION=1.2.3 COMMIT=abc1234 DATE=2026-01-01T00:00:00Z
+
+SHELL := /bin/sh
+
+APP_NAME  ?= app
+PKG       ?= ./cmd/$(APP_NAME)
+BIN_DIR   ?= bin
+BIN       := $(BIN_DIR)/$(APP_NAME)
+DIST_DIR  ?= dist
+PLATFORMS ?= linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64
+
+GO      ?= go
+GOFLAGS ?=
+ARGS    ?=
+
+GOLANGCI_LINT ?= golangci-lint
+LINT_FLAGS    ?=
+GOSEC         ?= gosec
+GOVULNCHECK   ?= govulncheck
+
+VERSION_PKG ?= main
+VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
+COMMIT  ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo none)
+DATE    ?= $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
+LDFLAGS ?= -s -w -X $(VERSION_PKG).version=$(VERSION) -X $(VERSION_PKG).commit=$(COMMIT) -X $(VERSION_PKG).date=$(DATE)
+
+.PHONY: help build build-all run test test-race test-coverage coverage-html bench fmt fmt-check vet lint security generate tidy clean install ci
+
+help: ## Show available targets
+	@printf '\nUsage: make <target>\n\n'
+	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+	@printf '\n'
+
+build: ## Build the binary for the host platform
+	@mkdir -p $(BIN_DIR)
+	$(GO) build $(GOFLAGS) -trimpath -ldflags="$(LDFLAGS)" -o $(BIN) $(PKG)
+
+build-all: ## Cross-compile the binary for every platform in PLATFORMS
+	@mkdir -p $(DIST_DIR)
+	@set -eu; \
+	for platform in $(PLATFORMS); do \
+		os="$${platform%/*}"; \
+		arch="$${platform#*/}"; \
+		ext=""; \
+		if [ "$$os" = "windows" ]; then ext=".exe"; fi; \
+		out="$(DIST_DIR)/$(APP_NAME)_$(VERSION)_$${os}_$${arch}$${ext}"; \
+		echo "Building $$out"; \
+		CGO_ENABLED=0 GOOS="$$os" GOARCH="$$arch" $(GO) build $(GOFLAGS) -trimpath -ldflags="$(LDFLAGS)" -o "$$out" $(PKG); \
+	done
+
+run: ## Run the program (use ARGS="...")
+	$(GO) run $(GOFLAGS) $(PKG) $(ARGS)
+
+test: ## Run tests
+	$(GO) test $(GOFLAGS) ./...
+
+test-race: ## Run tests with the race detector and without test cache
+	$(GO) test $(GOFLAGS) -race -count=1 ./...
+
+test-coverage: ## Run tests with coverage and print function coverage
+	$(GO) test $(GOFLAGS) -covermode=atomic -coverprofile=coverage.out ./...
+	$(GO) tool cover -func=coverage.out
+
+coverage-html: test-coverage ## Generate an HTML coverage report (coverage.html)
+	$(GO) tool cover -html=coverage.out -o coverage.html
+	@echo "Coverage report: coverage.html"
+
+bench: ## Run benchmarks with allocation stats
+	$(GO) test $(GOFLAGS) -bench=. -benchmem ./...
+
+fmt: ## Format Go code
+	$(GO) fmt ./...
+
+fmt-check: ## Fail if any Go file is not gofmt-formatted
+	@test -z "$$(gofmt -l .)" || { echo "Unformatted files:"; gofmt -l .; exit 1; }
+
+vet: ## Run go vet
+	$(GO) vet ./...
+
+lint: ## Run golangci-lint (must be installed separately)
+	@command -v $(GOLANGCI_LINT) >/dev/null 2>&1 || { echo "$(GOLANGCI_LINT) not found. Install: https://golangci-lint.run/docs/welcome/install/local/"; exit 1; }
+	$(GOLANGCI_LINT) run $(LINT_FLAGS) ./...
+
+security: ## Run gosec and govulncheck when available
+	@if command -v $(GOSEC) >/dev/null 2>&1; then $(GOSEC) ./...; else echo "$(GOSEC) not installed; skipping. Install: go install github.com/securego/gosec/v2/cmd/gosec@latest"; fi
+	@if command -v $(GOVULNCHECK) >/dev/null 2>&1; then $(GOVULNCHECK) ./...; else echo "$(GOVULNCHECK) not installed; skipping. Install: go install golang.org/x/vuln/cmd/govulncheck@latest"; fi
+
+generate: ## Run go generate directives
+	$(GO) generate ./...
+
+tidy: ## Tidy go.mod and go.sum
+	$(GO) mod tidy
+
+clean: ## Remove build output, dist and coverage files
+	rm -rf $(BIN_DIR) $(DIST_DIR) coverage.out coverage.html
+
+install: ## Install the binary into GOBIN/GOPATH/bin
+	$(GO) install $(PKG)
+
+ci: fmt-check vet test-race lint ## Run the common local CI checks

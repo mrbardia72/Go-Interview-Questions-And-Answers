@@ -1,0 +1,82 @@
+# Build workflow for Go projects.
+#
+# Copy to .github/workflows/build.yml.
+# Cross-compiles the main package for several operating systems and
+# architectures and uploads each binary as a workflow artifact.
+#
+# Customize:
+#   - APP_NAME / PKG at the top of the file (PKG must point to your main package)
+#   - the matrix `include` list to add/remove platforms
+#   - ldflags if you want to inject version information
+
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  APP_NAME: app
+  PKG: ./cmd/app
+
+jobs:
+  build:
+    name: Build (${{ matrix.goos }}/${{ matrix.goarch }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - goos: linux
+            goarch: amd64
+          - goos: linux
+            goarch: arm64
+          - goos: darwin
+            goarch: amd64
+          - goos: darwin
+            goarch: arm64
+          - goos: windows
+            goarch: amd64
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Build
+        env:
+          # Set to "1" if the project uses CGO (and configure a cross compiler).
+          CGO_ENABLED: "0"
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+        run: |
+          set -euo pipefail
+          out="dist/${GOOS}-${GOARCH}"
+          mkdir -p "$out"
+          bin="$out/${APP_NAME}"
+          if [ "$GOOS" = "windows" ]; then
+            bin="${bin}.exe"
+          fi
+          go build -trimpath -ldflags="-s -w" -o "$bin" "$PKG"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-${{ matrix.goos }}-${{ matrix.goarch }}
+          path: dist/${{ matrix.goos }}-${{ matrix.goarch }}
+          if-no-files-found: error
+          retention-days: 7

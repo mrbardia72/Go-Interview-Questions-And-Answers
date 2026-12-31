@@ -1,0 +1,58 @@
+# Makefile.basic — minimal Makefile for a small Go project (main package in the project root).
+#
+# How to use:
+#   cp go-project-templates/makefiles/Makefile.basic Makefile
+#   make help
+#
+# Customize APP_NAME, BIN_DIR, PKG if your layout is different.
+
+SHELL := /bin/sh
+
+APP_NAME ?= app
+BIN_DIR  ?= bin
+PKG      ?= .
+GO       ?= go
+ARGS     ?=
+
+.PHONY: help build run test test-coverage bench fmt vet lint tidy clean install
+
+help: ## Show available targets
+	@printf '\nUsage: make <target>\n\n'
+	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+	@printf '\n'
+
+build: ## Compile the main package
+	@mkdir -p $(BIN_DIR)
+	$(GO) build -o $(BIN_DIR)/$(APP_NAME) $(PKG)
+
+run: ## Run the program (use ARGS="arg1 arg2")
+	$(GO) run $(PKG) $(ARGS)
+
+test: ## Run all tests
+	$(GO) test ./...
+
+test-coverage: ## Run tests and print coverage per function
+	$(GO) test -coverprofile=coverage.out ./...
+	$(GO) tool cover -func=coverage.out
+
+bench: ## Run benchmarks with allocation stats
+	$(GO) test -bench=. -benchmem ./...
+
+fmt: ## Format Go source files
+	$(GO) fmt ./...
+
+vet: ## Run go vet
+	$(GO) vet ./...
+
+lint: ## Run golangci-lint (must be installed separately)
+	@command -v golangci-lint >/dev/null 2>&1 || { echo "golangci-lint not found. Install: https://golangci-lint.run/docs/welcome/install/local/"; exit 1; }
+	golangci-lint run ./...
+
+tidy: ## Tidy go.mod and go.sum
+	$(GO) mod tidy
+
+clean: ## Remove build output and coverage files
+	rm -rf $(BIN_DIR) coverage.out coverage.html
+
+install: ## Install the binary into GOBIN/GOPATH/bin
+	$(GO) install $(PKG)

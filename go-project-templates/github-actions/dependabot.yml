@@ -1,0 +1,33 @@
+# Dependabot configuration for Go projects.
+#
+# Copy to .github/dependabot.yml.
+# It opens weekly pull requests for Go module dependencies and for the
+# GitHub Actions used by the workflows in this repository.
+#
+# Adjust `schedule.interval` and `groups` to fit your team's policy.
+
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: deps
+    groups:
+      go-dependencies:
+        patterns:
+          - '*'
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: ci
+    groups:
+      github-actions:
+        patterns:
+          - '*'

@@ -1,0 +1,84 @@
+# Makefile.standard — configurable Makefile for typical Go services and applications.
+#
+# How to use:
+#   cp go-project-templates/makefiles/Makefile.standard Makefile
+#   make help
+#
+# Expected layout: main package in ./cmd/<APP_NAME>. Override PKG for other layouts.
+# Common overrides: APP_NAME=api PKG=./cmd/api GOLANGCI_LINT=... LINT_FLAGS=...
+# If the main package declares `var version, commit, date string`, they are
+# injected via LDFLAGS; otherwise the linker ignores the -X flags.
+
+SHELL := /bin/sh
+
+APP_NAME ?= app
+PKG      ?= ./cmd/$(APP_NAME)
+BIN_DIR  ?= bin
+BIN      := $(BIN_DIR)/$(APP_NAME)
+
+GO       ?= go
+GOFLAGS  ?=
+ARGS     ?=
+
+GOLANGCI_LINT ?= golangci-lint
+LINT_FLAGS    ?=
+
+VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
+COMMIT  ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo none)
+DATE    ?= $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
+LDFLAGS ?= -s -w -X main.version=$(VERSION) -X main.commit=$(COMMIT) -X main.date=$(DATE)
+
+.PHONY: help build run test test-race test-coverage coverage-html bench fmt fmt-check vet lint tidy clean install ci
+
+help: ## Show available targets
+	@printf '\nUsage: make <target>\n\n'
+	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+	@printf '\n'
+
+build: ## Build the binary (trimmed, stripped, with version info)
+	@mkdir -p $(BIN_DIR)
+	$(GO) build $(GOFLAGS) -trimpath -ldflags="$(LDFLAGS)" -o $(BIN) $(PKG)
+
+run: ## Run the program (use ARGS="...")
+	$(GO) run $(GOFLAGS) $(PKG) $(ARGS)
+
+test: ## Run tests
+	$(GO) test $(GOFLAGS) ./...
+
+test-race: ## Run tests with the race detector and without test cache
+	$(GO) test $(GOFLAGS) -race -count=1 ./...
+
+test-coverage: ## Run tests with coverage and print function coverage
+	$(GO) test $(GOFLAGS) -covermode=atomic -coverprofile=coverage.out ./...
+	$(GO) tool cover -func=coverage.out
+
+coverage-html: test-coverage ## Generate an HTML coverage report (coverage.html)
+	$(GO) tool cover -html=coverage.out -o coverage.html
+	@echo "Coverage report: coverage.html"
+
+bench: ## Run benchmarks with allocation stats
+	$(GO) test $(GOFLAGS) -bench=. -benchmem ./...
+
+fmt: ## Format Go code
+	$(GO) fmt ./...
+
+fmt-check: ## Fail if any Go file is not gofmt-formatted
+	@test -z "$$(gofmt -l .)" || { echo "Unformatted files:"; gofmt -l .; exit 1; }
+
+vet: ## Run go vet
+	$(GO) vet ./...
+
+lint: ## Run golangci-lint (must be installed separately)
+	@command -v $(GOLANGCI_LINT) >/dev/null 2>&1 || { echo "$(GOLANGCI_LINT) not found. Install: https://golangci-lint.run/docs/welcome/install/local/"; exit 1; }
+	$(GOLANGCI_LINT) run $(LINT_FLAGS) ./...
+
+tidy: ## Tidy go.mod and go.sum
+	$(GO) mod tidy
+
+clean: ## Remove build output and coverage files
+	rm -rf $(BIN_DIR) coverage.out coverage.html
+
+install: ## Install the binary into GOBIN/GOPATH/bin
+	$(GO) install $(PKG)
+
+ci: fmt-check vet test lint ## Run the common local CI checks

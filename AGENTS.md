@@ -26,6 +26,7 @@ Instructions for coding agents working in this repository.
 | `history/release/` | Persian summaries of recent Go release notes (`go1.26.md`, `go1.27.md`, `go1.28.md`) plus an index `README.md`. |
 | `tools/lint/` | Persian guides for Go linting/quality tools (gofmt, go vet, staticcheck, golangci-lint, gosec, ...) with install and usage. |
 | `go-command-handbook/` | Persian reference for main Go commands: `go mod`, `go test`, `go build`, `go run` (index `README.md` + one file per command). |
+| `go-project-templates/` | Copy-ready Makefile and GitHub Actions templates for Go projects (`makefiles/`, `github-actions/`). |
 | `.agents/skills/` | Project-local agent skills (see "Skills" below). |
 
 ## Content conventions
@@ -61,7 +62,7 @@ Instructions for coding agents working in this repository.
 ### RTL direction in Markdown
 
 - `interview/**/main.md` uses raw HTML with explicit `dir="rtl"` on every block; no extra marks are needed there.
-- `roadmap/*.md`, `history/release/*.md`, `tools/lint/*.md`, `go-command-handbook/*.md` and `guides/**/*.md` are plain Markdown. Any heading, paragraph, list item or blockquote whose first strong character would resolve left-to-right (Latin text, code span, URL, digits only) must start with RLM (U+200F) right after the Markdown marker, so renderers don't auto-flip it to LTR:
+- `roadmap/*.md`, `history/release/*.md`, `tools/lint/*.md`, `go-command-handbook/*.md`, `guides/**/*.md` and `go-project-templates/**/*.md` are plain Markdown. Any heading, paragraph, list item or blockquote whose first strong character would resolve left-to-right (Latin text, code span, URL, digits only) must start with RLM (U+200F) right after the Markdown marker, so renderers don't auto-flip it to LTR:
 
   ```markdown
   ## ‏Week 1 – آشنایی و محیط توسعه
@@ -90,6 +91,13 @@ Instructions for coding agents working in this repository.
 - Each topic file explains the concept, gives runnable `go`/`sh` examples, Best Practices/pitfalls, a `## تمرین` section and `## منابع رسمی` links.
 - Do not duplicate deep interview Q&A (`interview/`), command flags (`go-command-handbook/`), lint tools (`tools/lint/`) or release notes (`history/release/`); link to them instead.
 - Prefer standard-library-first examples; mention the Go version when using newer features.
+
+### Project templates (`go-project-templates/`)
+
+- `README.md` is the overview; `makefiles/README.md` and `github-actions/README.md` document every template (purpose, when to use, prerequisites, customization).
+- Templates must stay copy-ready and tested: run a Makefile against a sample Go project and parse/validate the YAML before committing changes.
+- Keep workflow permissions minimal (`contents: read` by default; `contents: write` only for release jobs), use `GITHUB_TOKEN` instead of hardcoded secrets, and keep action versions current.
+- Document customization points (main package path, binary name, platforms, tool versions) in the READMEs.
 
 ## Rules for agents
 

@@ -43,6 +43,21 @@ A comprehensive collection of best practices, design patterns, and learning reso
     - [Tools & Libraries](guides/ecosystem/tools-and-libraries.md)
   - **Exercises**
     - [Exercises & Projects](guides/exercises/README.md)
+- **Go Project Templates**
+  - [Overview](go-project-templates/README.md)
+  - **Makefiles**
+    - [Guide](go-project-templates/makefiles/README.md)
+    - [Makefile.basic](go-project-templates/makefiles/Makefile.basic)
+    - [Makefile.standard](go-project-templates/makefiles/Makefile.standard)
+    - [Makefile.advanced](go-project-templates/makefiles/Makefile.advanced)
+  - **GitHub Actions**
+    - [Guide](go-project-templates/github-actions/README.md)
+    - [ci.yml](go-project-templates/github-actions/ci.yml)
+    - [lint.yml](go-project-templates/github-actions/lint.yml)
+    - [build.yml](go-project-templates/github-actions/build.yml)
+    - [release.yml](go-project-templates/github-actions/release.yml)
+    - [dependency-check.yml](go-project-templates/github-actions/dependency-check.yml)
+    - [dependabot.yml](go-project-templates/github-actions/dependabot.yml)
 - **Go Command Handbook**
   - [Overview](go-command-handbook/README.md)
   - [go mod](go-command-handbook/go-mod.md)
