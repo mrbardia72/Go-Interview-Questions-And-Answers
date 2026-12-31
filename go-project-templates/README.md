@@ -1,11 +1,12 @@
 # ‏Go Project Templates
 
-مجموعه‌ای آماده و قابل‌کپی از فایل‌های `Makefile` و Workflowهای `GitHub Actions` برای پروژه‌های Go. هدف این است که به‌جای نوشتن تنظیمات از صفر، فایل مناسب را کپی کنید و فقط بخش‌های کوچکی را با ساختار پروژهٔ خود هماهنگ کنید.
+مجموعه‌ای آماده و قابل‌کپی از فایل‌های `Makefile`، Workflowهای `GitHub Actions` و قالب‌های `Pull Request` برای پروژه‌های Go. هدف این است که به‌جای نوشتن تنظیمات از صفر، فایل مناسب را کپی کنید و فقط بخش‌های کوچکی را با ساختار پروژهٔ خود هماهنگ کنید.
 
 ## فهرست
 
 - ‏[Makefileها](makefiles/README.md) — سه سطح: `Makefile.basic`، `Makefile.standard`، `Makefile.advanced`
 - ‏[GitHub Actions](github-actions/README.md) — `ci.yml`، `build.yml`، `release.yml`، `lint.yml`، `dependency-check.yml` و `dependabot.yml`
+- ‏[Pull Request Templates](pull-request-templates/README.md) — قالب پیش‌فرض و ۹ قالب تخصصی برای PRها
 
 ## شروع سریع
 
@@ -39,7 +40,29 @@ cp go-project-templates/github-actions/dependabot.yml .github/dependabot.yml
 
 در هر Workflow باید مسیر پکیج `main` و نام Binary را با پروژهٔ خود هماهنگ کنید (متغیرهای `APP_NAME` و `PKG` در ابتدای فایل یا بخش `env`).
 
-### ۳) تست سریع
+### ۳) کپی Templateهای Pull Request
+
+```sh
+mkdir -p .github
+cp go-project-templates/pull-request-templates/PULL_REQUEST_TEMPLATE.md .github/PULL_REQUEST_TEMPLATE.md
+
+# اختیاری: قالب‌های تخصصی هر نوع PR
+mkdir -p .github/PULL_REQUEST_TEMPLATE
+cp go-project-templates/pull-request-templates/feature.md \
+   go-project-templates/pull-request-templates/bug-fix.md \
+   go-project-templates/pull-request-templates/refactoring.md \
+   go-project-templates/pull-request-templates/performance.md \
+   go-project-templates/pull-request-templates/documentation.md \
+   go-project-templates/pull-request-templates/testing.md \
+   go-project-templates/pull-request-templates/security.md \
+   go-project-templates/pull-request-templates/dependencies.md \
+   go-project-templates/pull-request-templates/hotfix.md \
+   .github/PULL_REQUEST_TEMPLATE/
+```
+
+جزئیات مسیرهای استاندارد GitHub و نحوهٔ انتخاب قالب: [pull-request-templates/README.md](pull-request-templates/README.md).
+
+### ۴) تست سریع
 
 ```sh
 make help
@@ -67,6 +90,21 @@ make test
 | `release.yml` | ساخت Archive، Checksum و انتشار GitHub Release | Push Tag `v*` |
 | `dependency-check.yml` | بررسی `go.mod`/`go.sum`، وابستگی‌های قدیمی و `govulncheck` | Push/PR/هفتگی |
 | `dependabot.yml` | به‌روزرسانی خودکار ماژول‌ها و Actionها | زمان‌بندی هفتگی |
+
+### ‏Pull Request Templates
+
+| Template | کاربرد |
+| --- | --- |
+| `PULL_REQUEST_TEMPLATE.md` | قالب پیش‌فرض عمومی (نمایش خودکار) |
+| `feature.md` | قابلیت جدید |
+| `bug-fix.md` | رفع باگ |
+| `refactoring.md` | بازنویسی و بهبود ساختار کد |
+| `performance.md` | بهینه‌سازی عملکرد |
+| `documentation.md` | مستندات |
+| `testing.md` | تست‌ها |
+| `security.md` | مسائل امنیتی |
+| `dependencies.md` | به‌روزرسانی وابستگی‌ها |
+| `hotfix.md` | رفع فوری مشکلات مهم |
 
 ## پیش‌نیازها
 
@@ -99,6 +137,7 @@ make test
 
 - جزئیات هر Makefile، متغیرها، targetها و مثال‌ها: [makefiles/README.md](makefiles/README.md)
 - جزئیات هر Workflow، دسترسی‌ها، Secretها، تنظیمات و نکات امنیتی: [github-actions/README.md](github-actions/README.md)
+- جزئیات قالب‌های Pull Request، مسیرهای استاندارد GitHub و شخصی‌سازی: [pull-request-templates/README.md](pull-request-templates/README.md)
 
 ## دربارهٔ تست این Templateها
 

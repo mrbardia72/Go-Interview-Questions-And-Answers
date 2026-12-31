@@ -55,7 +55,7 @@ function isPlainPersianMarkdown(rel) {
     rel.startsWith("tools/") ||
     rel.startsWith("go-command-handbook/") ||
     rel.startsWith("guides/") ||
-    rel.startsWith("go-project-templates/")
+    (rel.startsWith("go-project-templates/") && rel.endsWith("/README.md"))
   );
 }
 
