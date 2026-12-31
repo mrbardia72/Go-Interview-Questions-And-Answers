@@ -38,6 +38,7 @@ The repo is lint-clean on `main`: the command exits 0. If it reports violations,
 - Fix only violations in lines/files you changed for the current task.
 - Never convert RTL HTML (`<h2 dir="rtl">`, `<p dir="rtl">`, `<ul dir="rtl">`) to Markdown headings, paragraphs or lists.
 - Never translate, reword or reflow Persian content just to quiet a rule.
+- Never remove RLM (U+200F) from the start of a block in `roadmap/*.md` or `history/release/*.md`; it is intentional and keeps those blocks right-to-left (`make content-check` enforces it).
 - Code fences must be closed by a bare ` ``` ` at column 0 — no indentation, trailing text or invisible characters.
 
 ## Common enabled rules and safe fixes

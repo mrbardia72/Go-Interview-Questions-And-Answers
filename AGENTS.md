@@ -55,6 +55,20 @@ Instructions for coding agents working in this repository.
 - Mark unreleased versions clearly as draft/پیش‌نویس and note the expected release date; do not present draft notes as final.
 - Update the `README.md` index in the folder (and the root `README.md` TOC) when adding a version.
 
+### RTL direction in Markdown
+
+- `interview/**/main.md` uses raw HTML with explicit `dir="rtl"` on every block; no extra marks are needed there.
+- `roadmap/*.md` and `history/release/*.md` are plain Markdown. Any heading, paragraph, list item or blockquote whose first strong character would resolve left-to-right (Latin text, code span, URL, digits only) must start with RLM (U+200F) right after the Markdown marker, so renderers don't auto-flip it to LTR:
+
+  ```markdown
+  ## ‏Week 1 – آشنایی و محیط توسعه
+  - ‏`go fix` بازنویسی شد.
+  - ‏Why Go
+  ```
+
+- Never add RLM inside fenced code blocks.
+- `make content-check` enforces this: any such block without RLM is reported. RLM is allowed; ZWJ, LRM and BOM are rejected.
+
 ## Rules for agents
 
 - Make focused changes. Do not reformat, translate or reorganize unrelated content.

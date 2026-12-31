@@ -6,7 +6,10 @@
 //   - code fences are balanced and closing fences are bare
 //   - opening fences declare a language (````go````, ````sh````, ...)
 //   - no HTML tags or HTML entities inside fenced code blocks
-//   - no invisible characters (ZWJ, BOM, directional marks)
+//   - no unwanted invisible characters (ZWJ, LRM, BOM); RLM (U+200F) is allowed
+//   - Persian Markdown blocks in roadmap/ and history/release/ must begin with RLM
+//     (U+200F) after the Markdown marker when they would otherwise resolve LTR
+//     (plain Markdown has no dir="rtl")
 //   - every Markdown file ends with a newline
 
 import { readdirSync, readFileSync } from "node:fs";
@@ -25,11 +28,87 @@ function walk(dir, out = []) {
   return out;
 }
 
+const RLM = "\u200f";
+const RTL_RE = /[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]/u;
 const fenceRe = /^(\s*)```(.*)$/;
 const htmlTagRe = /<\/?(?:code|pre|p|h[1-6]|ul|ol|li|b|i|span|div|br|a|strong|em)\b[^>]*>/i;
 const entityRe = /&(?:lt|gt|amp|quot|apos|#\d+|#x[0-9a-f]+);/i;
-// ZWNJ (U+200C) is legitimate in Persian; these are not.
-const invisibleRe = /[\u200d\u200e\u200f\ufeff]/;
+// ZWNJ (U+200C) is legitimate in Persian, and RLM (U+200F) is used intentionally
+// for RTL direction in plain Markdown. ZWJ, LRM and BOM are not expected here.
+const invisibleRe = /[\u200d\u200e\ufeff]/;
+
+const HEAD_RE = /^(#{1,6}\s+)(.*)$/;
+const LIST_RE = /^(\s*(?:[-*+]|\d+\.)\s+)(.*)$/;
+const QUOTE_RE = /^((?:>\s?)+)(.*)$/;
+
+function blockResolvesLtr(s) {
+  for (const ch of s) {
+    if (/\p{L}/u.test(ch)) return !RTL_RE.test(ch);
+  }
+  return true;
+}
+
+function isPlainPersianMarkdown(rel) {
+  return rel.startsWith("roadmap/") || rel.startsWith("history/release/");
+}
+
+function checkRtlBlocks(rel, lines) {
+  let inFence = false;
+  let block = "blank";
+
+  lines.forEach((line, i) => {
+    const n = i + 1;
+    if (fenceRe.test(line)) {
+      inFence = !inFence;
+      block = "fence";
+      return;
+    }
+    if (inFence) return;
+
+    if (!line.trim()) {
+      block = "blank";
+      return;
+    }
+    if (["---", "***", "___"].includes(line.trim())) {
+      block = "hr";
+      return;
+    }
+    if (line.trimStart().startsWith("<")) {
+      block = "html";
+      return;
+    }
+
+    let prefix = null;
+    let body = null;
+    let kind = null;
+    for (const [k, re] of [["heading", HEAD_RE], ["list", LIST_RE], ["quote", QUOTE_RE]]) {
+      const m = line.match(re);
+      if (m) {
+        prefix = m[1];
+        body = m[2];
+        kind = k;
+        break;
+      }
+    }
+
+    if (kind === null) {
+      if (["blank", "heading", "hr", "html", "fence"].includes(block)) {
+        prefix = "";
+        body = line;
+        kind = "paragraph";
+      } else {
+        return; // continuation line of the previous block
+      }
+    }
+
+    if (body && !body.startsWith(RLM) && blockResolvesLtr(body)) {
+      problems.push(
+        `${rel}:${n}: RTL block must begin with RLM (U+200F) after the Markdown marker`,
+      );
+    }
+    block = kind;
+  });
+}
 
 const problems = [];
 let files = 0;
@@ -38,7 +117,7 @@ for (const file of walk(root)) {
   files++;
   const rel = file.slice(root.length + 1);
   const text = readFileSync(file, "utf8");
-  const lines = text.split("\n");
+  const lines = text.split(/\r?\n/);
   let inFence = false;
   let openLine = 0;
 
@@ -72,7 +151,7 @@ for (const file of walk(root)) {
     }
 
     if (invisibleRe.test(line)) {
-      problems.push(`${rel}:${n}: invisible character (ZWJ/BOM/directional mark)`);
+      problems.push(`${rel}:${n}: unexpected invisible character (ZWJ/LRM/BOM)`);
     }
   });
 
@@ -81,6 +160,9 @@ for (const file of walk(root)) {
   }
   if (!text.endsWith("\n")) {
     problems.push(`${rel}: file does not end with a newline`);
+  }
+  if (isPlainPersianMarkdown(rel)) {
+    checkRtlBlocks(rel, lines);
   }
 }
 
