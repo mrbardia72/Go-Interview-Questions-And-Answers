@@ -23,6 +23,7 @@ Instructions for coding agents working in this repository.
 | `Makefile` | Local tasks: lint, link/content checks, CI simulation, act wrapper, git hook installer. |
 | `scripts/` | Node scripts used by the Makefile (`check-links.mjs`, `check-content.mjs`). |
 | `history/release/` | Persian summaries of recent Go release notes (`go1.26.md`, `go1.27.md`, `go1.28.md`) plus an index `README.md`. |
+| `tools/lint/` | Persian guides for Go linting/quality tools (gofmt, go vet, staticcheck, golangci-lint, gosec, ...) with install and usage. |
 | `.agents/skills/` | Project-local agent skills (see "Skills" below). |
 
 ## Content conventions
@@ -58,7 +59,7 @@ Instructions for coding agents working in this repository.
 ### RTL direction in Markdown
 
 - `interview/**/main.md` uses raw HTML with explicit `dir="rtl"` on every block; no extra marks are needed there.
-- `roadmap/*.md` and `history/release/*.md` are plain Markdown. Any heading, paragraph, list item or blockquote whose first strong character would resolve left-to-right (Latin text, code span, URL, digits only) must start with RLM (U+200F) right after the Markdown marker, so renderers don't auto-flip it to LTR:
+- `roadmap/*.md`, `history/release/*.md` and `tools/lint/*.md` are plain Markdown. Any heading, paragraph, list item or blockquote whose first strong character would resolve left-to-right (Latin text, code span, URL, digits only) must start with RLM (U+200F) right after the Markdown marker, so renderers don't auto-flip it to LTR:
 
   ```markdown
   ## ‏Week 1 – آشنایی و محیط توسعه
@@ -68,6 +69,12 @@ Instructions for coding agents working in this repository.
 
 - Never add RLM inside fenced code blocks.
 - `make content-check` enforces this: any such block without RLM is reported. RLM is allowed; ZWJ, LRM and BOM are rejected.
+
+### Tool docs (`tools/lint/`)
+
+- One file per tool or closely related tool family (formatters together in `gofmt.md`), plus `README.md` as the index.
+- Each file covers: why to use it, installation (`go install ...@latest` or built-in), usage (`sh` fences), important flags, and pitfalls/notes.
+- Keep commands and flags accurate against the tool's official documentation; mention when a tool is deprecated (e.g. `golint`) and name its replacement.
 
 ## Rules for agents
 

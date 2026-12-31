@@ -26,6 +26,21 @@ A comprehensive collection of best practices, design patterns, and learning reso
     - [Interfaces](interview/Types/Interfaces/main.md)
     - [Memory](interview/Types/Memory/main.md)
     - [Advanced](interview/Types/Advanced/main.md)
+- **Tools**
+  - **Lint**
+    - [Overview](tools/lint/README.md)
+    - [gofmt / goimports / gofumpt](tools/lint/gofmt.md)
+    - [go vet](tools/lint/go-vet.md)
+    - [staticcheck](tools/lint/staticcheck.md)
+    - [golangci-lint](tools/lint/golangci-lint.md)
+    - [gosec](tools/lint/gosec.md)
+    - [golint](tools/lint/golint.md)
+    - [revive](tools/lint/revive.md)
+    - [errcheck](tools/lint/errcheck.md)
+    - [ineffassign](tools/lint/ineffassign.md)
+    - [govulncheck](tools/lint/govulncheck.md)
+    - [go-mod-upgrade](tools/lint/go-mod-upgrade.md)
+    - [misspell](tools/lint/misspell.md)
 - **Release History**
   - [Overview](history/release/README.md)
   - [Go 1.28 (draft)](history/release/go1.28.md)

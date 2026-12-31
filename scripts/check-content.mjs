@@ -49,7 +49,11 @@ function blockResolvesLtr(s) {
 }
 
 function isPlainPersianMarkdown(rel) {
-  return rel.startsWith("roadmap/") || rel.startsWith("history/release/");
+  return (
+    rel.startsWith("roadmap/") ||
+    rel.startsWith("history/release/") ||
+    rel.startsWith("tools/")
+  );
 }
 
 function checkRtlBlocks(rel, lines) {
