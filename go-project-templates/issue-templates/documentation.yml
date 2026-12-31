@@ -1,0 +1,57 @@
+name: "Documentation Issue"
+description: "Report missing, unclear, or incorrect documentation."
+title: "[Docs]: "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for documentation problems or suggestions.
+        If you already have a fix, a pull request using the Documentation PR template is also welcome.
+  - type: input
+    id: location
+    attributes:
+      label: "Documentation location"
+      description: "URL, file path, or section"
+      placeholder: "README.md, docs/..., https://..."
+    validations:
+      required: true
+  - type: dropdown
+    id: issue-type
+    attributes:
+      label: "Type of documentation issue"
+      options:
+        - "Missing information"
+        - "Incorrect or outdated information"
+        - "Unclear explanation"
+        - "Typo or formatting"
+        - "Broken link"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "What is wrong or missing?"
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: "Suggested improvement"
+      description: "Optional wording or references that would help."
+    validations:
+      required: false
+  - type: textarea
+    id: additional
+    attributes:
+      label: "Additional context"
+    validations:
+      required: false
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: "Pre-flight checks"
+      options:
+        - label: "I searched existing issues and this documentation issue is not reported yet."
+          required: true

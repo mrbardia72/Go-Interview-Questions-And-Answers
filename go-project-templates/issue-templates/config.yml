@@ -1,0 +1,20 @@
+# GitHub Issue Template configuration.
+# Copy this directory to .github/ISSUE_TEMPLATE/ in your repository.
+#
+# Before committing:
+#   - Replace OWNER/REPO in the contact_links below with your GitHub
+#     account/organization and repository name.
+#   - Enable "Private vulnerability reporting" in
+#     Settings > Security > Code security and analysis.
+#   - Add a SECURITY.md file describing your disclosure process.
+
+# Set to true if you also want to allow free-form (blank) issues.
+blank_issues_enabled: false
+
+contact_links:
+  - name: "Report a security vulnerability privately"
+    url: "https://github.com/OWNER/REPO/security/advisories/new"
+    about: "Do not report security vulnerabilities in public issues. Use private vulnerability reporting instead."
+  - name: "Security policy"
+    url: "https://github.com/OWNER/REPO/security/policy"
+    about: "Read the security policy before reporting a vulnerability."

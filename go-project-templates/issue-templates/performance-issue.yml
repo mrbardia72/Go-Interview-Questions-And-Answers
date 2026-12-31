@@ -1,0 +1,81 @@
+name: "Performance Issue"
+description: "Report high resource usage, latency, or a performance regression."
+title: "[Performance]: "
+labels: ["performance"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please include measurements (benchmarks, profiles, or resource metrics) and remove secrets or sensitive data.
+        For general usage questions, use the Question / Help template.
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: "Pre-flight checks"
+      options:
+        - label: "I searched existing issues and this performance issue is not reported yet."
+          required: true
+        - label: "I measured or benchmarked the issue, not just guessed."
+          required: true
+  - type: input
+    id: go-version
+    attributes:
+      label: "Go version"
+      placeholder: "go version go1.27.5 linux/amd64"
+    validations:
+      required: true
+  - type: input
+    id: project-version
+    attributes:
+      label: "Project version / commit"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "Environment"
+      description: "OS/Arch, CPU, GOMAXPROCS, container or VM limits"
+      placeholder: "linux/amd64, 8 vCPU, GOMAXPROCS=8"
+    validations:
+      required: true
+  - type: dropdown
+    id: workload
+    attributes:
+      label: "Type of performance issue"
+      options:
+        - "CPU usage"
+        - "Memory usage / GC"
+        - "Latency"
+        - "Throughput / I/O"
+        - "Startup time"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: "Description"
+      description: "What is slow or using too many resources?"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "Reproduction"
+      description: "Benchmark code, workload, or steps to reproduce."
+      render: go
+    validations:
+      required: true
+  - type: textarea
+    id: before-after
+    attributes:
+      label: "Benchmark or profiling results"
+      description: "Before/after `go test -bench=. -benchmem` results or pprof/trace findings."
+    validations:
+      required: false
+  - type: textarea
+    id: additional
+    attributes:
+      label: "Additional context"
+    validations:
+      required: false

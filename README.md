@@ -71,6 +71,18 @@ A comprehensive collection of best practices, design patterns, and learning reso
     - [Security](go-project-templates/pull-request-templates/security.md)
     - [Dependencies](go-project-templates/pull-request-templates/dependencies.md)
     - [Hotfix](go-project-templates/pull-request-templates/hotfix.md)
+  - **Issue Templates**
+    - [Guide](go-project-templates/issue-templates/README.md)
+    - [config.yml](go-project-templates/issue-templates/config.yml)
+    - [Bug Report](go-project-templates/issue-templates/bug-report.yml)
+    - [Feature Request](go-project-templates/issue-templates/feature-request.yml)
+    - [Documentation](go-project-templates/issue-templates/documentation.yml)
+    - [Performance Issue](go-project-templates/issue-templates/performance-issue.yml)
+    - [Security Vulnerability](go-project-templates/issue-templates/security-vulnerability.yml)
+    - [Question / Help](go-project-templates/issue-templates/question.yml)
+    - [Dependency Issue](go-project-templates/issue-templates/dependency-issue.yml)
+    - [Build / CI Failure](go-project-templates/issue-templates/build-ci-failure.yml)
+    - [Refactoring](go-project-templates/issue-templates/refactoring.yml)
 - **Go Command Handbook**
   - [Overview](go-command-handbook/README.md)
   - [go mod](go-command-handbook/go-mod.md)

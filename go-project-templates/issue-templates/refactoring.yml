@@ -1,0 +1,61 @@
+name: "Refactoring Proposal"
+description: "Suggest a refactoring or code quality improvement."
+title: "[Refactor]: "
+labels: ["refactoring"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for structure, readability, or maintainability improvements.
+        For behavior changes use Bug Report or Feature Request instead.
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: "Pre-flight checks"
+      options:
+        - label: "I searched existing issues and there is no similar refactoring proposal."
+          required: true
+  - type: textarea
+    id: area
+    attributes:
+      label: "Area of the codebase"
+      description: "Packages, files, or functions involved"
+      placeholder: "internal/user/service.go, pkg/..."
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Current problem"
+      description: "Complexity, duplication, naming, coupling, or other code-quality issue"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Proposed refactoring"
+      description: "Describe the desired structure or approach"
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: "Impact and risks"
+      description: "Backward compatibility, performance, migration, or behavior risks"
+    validations:
+      required: false
+  - type: textarea
+    id: example
+    attributes:
+      label: "Example or sketch"
+      description: "Optional Go pseudocode showing the proposed structure"
+      render: go
+    validations:
+      required: false
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: "Contribution"
+      options:
+        - label: "I am willing to open a pull request for this refactoring."
+          required: false

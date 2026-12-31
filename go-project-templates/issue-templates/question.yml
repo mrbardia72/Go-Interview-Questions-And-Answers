@@ -1,0 +1,52 @@
+name: "Question / Help"
+description: "Ask a question or request help using the project."
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for usage questions and help requests.
+        If you found a bug, please use Bug Report. For feature ideas, use Feature Request.
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: "Pre-flight checks"
+      options:
+        - label: "I searched the documentation and existing issues."
+          required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: "Question"
+      description: "What are you trying to do? What have you tried so far?"
+    validations:
+      required: true
+  - type: input
+    id: go-version
+    attributes:
+      label: "Go version (optional)"
+      placeholder: "go1.27.5"
+    validations:
+      required: false
+  - type: textarea
+    id: code
+    attributes:
+      label: "Code sample"
+      description: "A minimal code sample (optional)."
+      render: go
+    validations:
+      required: false
+  - type: textarea
+    id: output
+    attributes:
+      label: "Relevant output or errors"
+      description: "Remove secrets and personal data."
+    validations:
+      required: false
+  - type: textarea
+    id: additional
+    attributes:
+      label: "Additional context"
+    validations:
+      required: false

@@ -26,7 +26,7 @@ Instructions for coding agents working in this repository.
 | `history/release/` | Persian summaries of recent Go release notes (`go1.26.md`, `go1.27.md`, `go1.28.md`) plus an index `README.md`. |
 | `tools/lint/` | Persian guides for Go linting/quality tools (gofmt, go vet, staticcheck, golangci-lint, gosec, ...) with install and usage. |
 | `go-command-handbook/` | Persian reference for main Go commands: `go mod`, `go test`, `go build`, `go run` (index `README.md` + one file per command). |
-| `go-project-templates/` | Copy-ready Makefile, GitHub Actions and Pull Request templates for Go projects (`makefiles/`, `github-actions/`, `pull-request-templates/`). |
+| `go-project-templates/` | Copy-ready Makefile, GitHub Actions, Pull Request and Issue templates for Go projects (`makefiles/`, `github-actions/`, `pull-request-templates/`, `issue-templates/`). |
 | `.agents/skills/` | Project-local agent skills (see "Skills" below). |
 
 ## Content conventions
@@ -95,11 +95,13 @@ Instructions for coding agents working in this repository.
 
 ### Project templates (`go-project-templates/`)
 
-- `README.md` is the overview; `makefiles/README.md` and `github-actions/README.md` document every template (purpose, when to use, prerequisites, customization).
+- `README.md` is the overview; `makefiles/README.md`, `github-actions/README.md`, `pull-request-templates/README.md` and `issue-templates/README.md` document every template (purpose, when to use, prerequisites, customization).
 - Templates must stay copy-ready and tested: run a Makefile against a sample Go project and parse/validate the YAML before committing changes.
 - `pull-request-templates/` contains English PR templates (a generic default plus one file per PR type) and a Persian `README.md`. The repository default also lives at `.github/PULL_REQUEST_TEMPLATE.md`.
 - Keep PR templates focused: Description, Changes, Testing, Checklist and Related Issues as appropriate; avoid duplicate fields and unnecessary sections.
 - Explain GitHub locations and selection (`.github/PULL_REQUEST_TEMPLATE.md` for the default; `.github/PULL_REQUEST_TEMPLATE/` for multiple templates or `?template=file.md`) in the README.
+- `issue-templates/` contains GitHub Issue Forms in YAML plus `config.yml` and a Persian `README.md`; they are copied to `.github/ISSUE_TEMPLATE/`.
+- Keep issue forms safe and focused: validate YAML structure (required `name`, `description`, `body`, unique field `id`s, valid field types), avoid duplicate/unnecessary fields, and never request sensitive vulnerability details in public forms; use `contact_links` and Private Vulnerability Reporting instead. Replace the `OWNER/REPO` placeholders in the docs and templates.
 - Keep workflow permissions minimal (`contents: read` by default; `contents: write` only for release jobs), use `GITHUB_TOKEN` instead of hardcoded secrets, and keep action versions current.
 - Document customization points (main package path, binary name, platforms, tool versions) in the READMEs.
 

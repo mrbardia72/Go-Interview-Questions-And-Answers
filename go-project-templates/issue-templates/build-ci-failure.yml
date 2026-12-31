@@ -1,0 +1,75 @@
+name: "Build / CI Failure"
+description: "Report a local build failure or a GitHub Actions workflow failure."
+title: "[CI]: "
+labels: ["ci"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Include the failing command or workflow/job link and the relevant error output.
+        Remove secrets and private data from logs before posting.
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: "Pre-flight checks"
+      options:
+        - label: "I searched existing issues and this failure is not reported yet."
+          required: true
+        - label: "I removed secrets and sensitive data from logs."
+          required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: "Where does it fail?"
+      options:
+        - "Local build (go build)"
+        - "Tests (go test)"
+        - "Vet / format / lint"
+        - "GitHub Actions workflow"
+        - "Cross-compilation / release build"
+        - "Other"
+    validations:
+      required: true
+  - type: input
+    id: workflow-command
+    attributes:
+      label: "Workflow, job, or command"
+      description: "Workflow/job name, link, or the failing command"
+      placeholder: "ci.yml / test job, or `go build ./...`"
+    validations:
+      required: true
+  - type: input
+    id: go-version
+    attributes:
+      label: "Go version"
+      placeholder: "go version go1.27.5 linux/amd64"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "OS / Runner"
+      description: "Local OS/Arch or GitHub runner label"
+      placeholder: "ubuntu-latest, local darwin/arm64"
+    validations:
+      required: false
+  - type: textarea
+    id: error
+    attributes:
+      label: "Error output"
+      description: "The relevant error message or log excerpt"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: "Steps to reproduce"
+      description: "Configuration, branch, or steps that trigger the failure"
+    validations:
+      required: false
+  - type: textarea
+    id: additional
+    attributes:
+      label: "Additional context"
+    validations:
+      required: false

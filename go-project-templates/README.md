@@ -7,6 +7,7 @@
 - ‏[Makefileها](makefiles/README.md) — سه سطح: `Makefile.basic`، `Makefile.standard`، `Makefile.advanced`
 - ‏[GitHub Actions](github-actions/README.md) — `ci.yml`، `build.yml`، `release.yml`، `lint.yml`، `dependency-check.yml` و `dependabot.yml`
 - ‏[Pull Request Templates](pull-request-templates/README.md) — قالب پیش‌فرض و ۹ قالب تخصصی برای PRها
+- ‏[Issue Templates](issue-templates/README.md) — ۹ فرم استاندارد Issue و `config.yml`
 
 ## شروع سریع
 
@@ -62,7 +63,16 @@ cp go-project-templates/pull-request-templates/feature.md \
 
 جزئیات مسیرهای استاندارد GitHub و نحوهٔ انتخاب قالب: [pull-request-templates/README.md](pull-request-templates/README.md).
 
-### ۴) تست سریع
+### ۴) کپی Issue Templateها
+
+```sh
+mkdir -p .github/ISSUE_TEMPLATE
+cp go-project-templates/issue-templates/* .github/ISSUE_TEMPLATE/
+```
+
+قبل از Commit، عبارت `OWNER/REPO` را در `config.yml` و `security-vulnerability.yml` جایگزین کنید و Private Vulnerability Reporting را فعال کنید. جزئیات: [issue-templates/README.md](issue-templates/README.md).
+
+### ۵) تست سریع
 
 ```sh
 make help
@@ -106,6 +116,21 @@ make test
 | `dependencies.md` | به‌روزرسانی وابستگی‌ها |
 | `hotfix.md` | رفع فوری مشکلات مهم |
 
+### ‏Issue Templates
+
+| Template | کاربرد |
+| --- | --- |
+| `bug-report.yml` | گزارش باگ |
+| `feature-request.yml` | پیشنهاد قابلیت جدید |
+| `documentation.yml` | مشکلات مستندات |
+| `performance-issue.yml` | مشکلات عملکرد و مصرف منابع |
+| `security-vulnerability.yml` | هدایت به گزارش خصوصی آسیب‌پذیری |
+| `question.yml` | پرسش و راهنمایی |
+| `dependency-issue.yml` | مشکلات وابستگی‌ها |
+| `build-ci-failure.yml` | خطاهای Build و GitHub Actions |
+| `refactoring.yml` | پیشنهاد بهبود ساختار کد |
+| `config.yml` | تنظیمات Issue Forms و لینک‌های تماس |
+
 ## پیش‌نیازها
 
 - ‏Go (نسخهٔ `go.mod` پروژه توسط `actions/setup-go` خوانده می‌شود؛ برای `go mod tidy -diff` در Workflow وابستگی‌ها Go 1.23+ لازم است).
@@ -138,6 +163,7 @@ make test
 - جزئیات هر Makefile، متغیرها، targetها و مثال‌ها: [makefiles/README.md](makefiles/README.md)
 - جزئیات هر Workflow، دسترسی‌ها، Secretها، تنظیمات و نکات امنیتی: [github-actions/README.md](github-actions/README.md)
 - جزئیات قالب‌های Pull Request، مسیرهای استاندارد GitHub و شخصی‌سازی: [pull-request-templates/README.md](pull-request-templates/README.md)
+- جزئیات Issue Formها، مسیر `.github/ISSUE_TEMPLATE/`، تنظیمات امنیتی و شخصی‌سازی: [issue-templates/README.md](issue-templates/README.md)
 
 ## دربارهٔ تست این Templateها
 

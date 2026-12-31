@@ -1,0 +1,60 @@
+name: "Feature Request"
+description: "Suggest a new feature or enhancement."
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an improvement.
+        For bugs, use the Bug Report template; for questions, use the Question / Help template.
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: "Pre-flight checks"
+      options:
+        - label: "I searched existing issues and there is no similar request."
+          required: true
+        - label: "I checked the documentation and this feature is not already documented."
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problem statement"
+      description: "What problem are you trying to solve? Why is it important?"
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: "Proposed solution"
+      description: "Describe the API or behavior you would like to see."
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternatives considered"
+    validations:
+      required: false
+  - type: textarea
+    id: example
+    attributes:
+      label: "Usage example"
+      description: "Optional Go snippet or API sketch showing the intended usage."
+      render: go
+    validations:
+      required: false
+  - type: textarea
+    id: additional
+    attributes:
+      label: "Additional context"
+    validations:
+      required: false
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: "Contribution"
+      options:
+        - label: "I am willing to open a pull request to implement this feature."
+          required: false

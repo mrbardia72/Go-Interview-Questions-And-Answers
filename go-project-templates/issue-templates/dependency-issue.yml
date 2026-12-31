@@ -1,0 +1,71 @@
+name: "Dependency Issue"
+description: "Report a problem with a dependency or module version."
+title: "[Dependencies]: "
+labels: ["dependencies"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report problems caused by a Go module or dependency.
+        Include module versions and error output, and remove private module paths or secrets if needed.
+        If this is a security vulnerability, report it privately instead (see the Security policy / private reporting link).
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: "Pre-flight checks"
+      options:
+        - label: "I searched existing issues and this dependency issue is not reported yet."
+          required: true
+  - type: input
+    id: go-version
+    attributes:
+      label: "Go version"
+      placeholder: "go version go1.27.5 linux/amd64"
+    validations:
+      required: true
+  - type: input
+    id: dependency
+    attributes:
+      label: "Dependency module and version"
+      placeholder: "github.com/example/pkg v1.2.3"
+    validations:
+      required: true
+  - type: dropdown
+    id: issue-type
+    attributes:
+      label: "Type of dependency issue"
+      options:
+        - "Breaking change"
+        - "Build failure"
+        - "Incompatible version"
+        - "Outdated or unmaintained dependency"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: "Description"
+      description: "What goes wrong with this dependency?"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "Steps or example to reproduce"
+      render: go
+    validations:
+      required: false
+  - type: textarea
+    id: output
+    attributes:
+      label: "Relevant output or errors"
+      description: "Remove secrets and private module paths before sharing."
+    validations:
+      required: false
+  - type: textarea
+    id: additional
+    attributes:
+      label: "Additional context"
+    validations:
+      required: false
