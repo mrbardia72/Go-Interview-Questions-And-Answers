@@ -24,6 +24,7 @@ Instructions for coding agents working in this repository.
 | `scripts/` | Node scripts used by the Makefile (`check-links.mjs`, `check-content.mjs`). |
 | `history/release/` | Persian summaries of recent Go release notes (`go1.26.md`, `go1.27.md`, `go1.28.md`) plus an index `README.md`. |
 | `tools/lint/` | Persian guides for Go linting/quality tools (gofmt, go vet, staticcheck, golangci-lint, gosec, ...) with install and usage. |
+| `go-command-handbook/` | Persian reference for main Go commands: `go mod`, `go test`, `go build`, `go run` (index `README.md` + one file per command). |
 | `.agents/skills/` | Project-local agent skills (see "Skills" below). |
 
 ## Content conventions
@@ -59,7 +60,7 @@ Instructions for coding agents working in this repository.
 ### RTL direction in Markdown
 
 - `interview/**/main.md` uses raw HTML with explicit `dir="rtl"` on every block; no extra marks are needed there.
-- `roadmap/*.md`, `history/release/*.md` and `tools/lint/*.md` are plain Markdown. Any heading, paragraph, list item or blockquote whose first strong character would resolve left-to-right (Latin text, code span, URL, digits only) must start with RLM (U+200F) right after the Markdown marker, so renderers don't auto-flip it to LTR:
+- `roadmap/*.md`, `history/release/*.md`, `tools/lint/*.md` and `go-command-handbook/*.md` are plain Markdown. Any heading, paragraph, list item or blockquote whose first strong character would resolve left-to-right (Latin text, code span, URL, digits only) must start with RLM (U+200F) right after the Markdown marker, so renderers don't auto-flip it to LTR:
 
   ```markdown
   ## ‏Week 1 – آشنایی و محیط توسعه
@@ -75,6 +76,12 @@ Instructions for coding agents working in this repository.
 - One file per tool or closely related tool family (formatters together in `gofmt.md`), plus `README.md` as the index.
 - Each file covers: why to use it, installation (`go install ...@latest` or built-in), usage (`sh` fences), important flags, and pitfalls/notes.
 - Keep commands and flags accurate against the tool's official documentation; mention when a tool is deprecated (e.g. `golint`) and name its replacement.
+
+### Command handbook (`go-command-handbook/`)
+
+- One file per Go command (`go-mod.md`, `go-test.md`, `go-build.md`, `go-run.md`) plus an index `README.md`.
+- Each file covers syntax, important flags/subcommands, practical examples in `sh` fences, and common pitfalls.
+- Keep flags and behavior accurate against `go help <command>` / `go help <command> <subcommand>` for a current Go release.
 
 ## Rules for agents
 

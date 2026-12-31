@@ -52,7 +52,8 @@ function isPlainPersianMarkdown(rel) {
   return (
     rel.startsWith("roadmap/") ||
     rel.startsWith("history/release/") ||
-    rel.startsWith("tools/")
+    rel.startsWith("tools/") ||
+    rel.startsWith("go-command-handbook/")
   );
 }
 
@@ -81,6 +82,10 @@ function checkRtlBlocks(rel, lines) {
       block = "html";
       return;
     }
+    if (line.trimStart().startsWith("|")) {
+      block = "table";
+      return;
+    }
 
     let prefix = null;
     let body = null;
@@ -96,7 +101,7 @@ function checkRtlBlocks(rel, lines) {
     }
 
     if (kind === null) {
-      if (["blank", "heading", "hr", "html", "fence"].includes(block)) {
+      if (["blank", "heading", "hr", "html", "fence", "table"].includes(block)) {
         prefix = "";
         body = line;
         kind = "paragraph";
